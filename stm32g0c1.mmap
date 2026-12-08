@@ -2103,6 +2103,37 @@
 0x400068E8 C   FIELD 00w02 EFAI (rw): Event FIFO acknowledge index After the Host has read an element or a sequence of elements from the Tx event FIFO, it has to write the index of the last element read from Tx event FIFO to EFAI. This sets the Tx event FIFO get index TXEFS[EFGI] to EFAI + 1 and updates the FIFO 0 fill level TXEFS[EFFL].
 0x40006900 B  REGISTER CKDIV: FDCAN CFG clock divider register
 0x40006900 C   FIELD 00w04 PDIV (rw): input clock divider The APB clock could be divided prior to be used by the CAN sub system. The rate must be computed using the divider output clock. These are protected write (P) bits, which means that write access by the bits is possible only when the bit 1 [CCE] and bit 0 [INIT] of CCCR register are set to 1.
+0x40006C00 A PERIPHERAL CRS
+0x40006C00 B  REGISTER CR (rw): CRS control register
+0x40006C00 C   FIELD 00w01 SYNCOKIE: SYNC event OK interrupt enable
+0x40006C00 C   FIELD 01w01 SYNCWARNIE: SYNC warning interrupt enable
+0x40006C00 C   FIELD 02w01 ERRIE: Synchronization or trimming error interrupt enable
+0x40006C00 C   FIELD 03w01 ESYNCIE: Expected SYNC interrupt enable
+0x40006C00 C   FIELD 05w01 CEN: Frequency error counter enable
+0x40006C00 C   FIELD 06w01 AUTOTRIMEN: Automatic trimming enable
+0x40006C00 C   FIELD 07w01 SWSYNC: Generate software SYNC event
+0x40006C00 C   FIELD 08w07 TRIM: HSI48 oscillator smooth trimming
+0x40006C04 B  REGISTER CFGR (rw): CRS configuration register
+0x40006C04 C   FIELD 00w16 RELOAD: Counter reload value
+0x40006C04 C   FIELD 16w08 FELIM: Frequency error limit
+0x40006C04 C   FIELD 24w03 SYNCDIV: SYNC divider
+0x40006C04 C   FIELD 28w02 SYNCSRC: SYNC signal source selection
+0x40006C04 C   FIELD 31w01 SYNCPOL: SYNC polarity selection
+0x40006C08 B  REGISTER ISR (ro): CRS interrupt and status register
+0x40006C08 C   FIELD 00w01 SYNCOKF: SYNC event OK flag
+0x40006C08 C   FIELD 01w01 SYNCWARNF: SYNC warning flag
+0x40006C08 C   FIELD 02w01 ERRF: Error flag
+0x40006C08 C   FIELD 03w01 ESYNCF: Expected SYNC flag
+0x40006C08 C   FIELD 08w01 SYNCERR: SYNC error
+0x40006C08 C   FIELD 09w01 SYNCMISS: SYNC missed
+0x40006C08 C   FIELD 10w01 TRIMOVF: Trimming overflow or underflow
+0x40006C08 C   FIELD 15w01 FEDIR: Frequency error direction
+0x40006C08 C   FIELD 16w16 FECAP: Frequency error capture
+0x40006C0C B  REGISTER ICR (rw): CRS interrupt flag clear register
+0x40006C0C C   FIELD 00w01 SYNCOKC: SYNC event OK clear flag
+0x40006C0C C   FIELD 01w01 SYNCWARNC: SYNC warning clear flag
+0x40006C0C C   FIELD 02w01 ERRC: Error clear flag
+0x40006C0C C   FIELD 03w01 ESYNCC: Expected SYNC clear flag
 0x40007000 A PERIPHERAL PWR
 0x40007000 B  REGISTER CR1 (rw): Power control register 1
 0x40007000 C   FIELD 00w03 LPMS: Low-power mode selection
