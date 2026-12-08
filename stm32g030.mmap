@@ -723,12 +723,9 @@
 0x40007000 C   FIELD 08w01 DBP: Disable backup domain write protection
 0x40007000 C   FIELD 09w02 VOS: Voltage scaling range selection
 0x40007000 C   FIELD 14w01 LPR: Low-power run
-0x40007004 B  REGISTER CR2 (rw): Power control register 2
-0x40007004 C   FIELD 10w01 USV: USV
 0x40007008 B  REGISTER CR3 (rw): Power control register 3
 0x40007008 C   FIELD 00w01 EWUP1: Enable Wakeup pin WKUP1
 0x40007008 C   FIELD 01w01 EWUP2: Enable Wakeup pin WKUP2
-0x40007008 C   FIELD 02w01 EWUP3: Enable Wakeup pin WKUP3
 0x40007008 C   FIELD 03w01 EWUP4: Enable Wakeup pin WKUP4
 0x40007008 C   FIELD 04w01 EWUP5: Enable WKUP5 wakeup pin
 0x40007008 C   FIELD 05w01 EWUP6: Enable WKUP6 wakeup pin
@@ -737,7 +734,6 @@
 0x4000700C B  REGISTER CR4 (rw): Power control register 4
 0x4000700C C   FIELD 00w01 WP1: Wakeup pin WKUP1 polarity
 0x4000700C C   FIELD 01w01 WP2: Wakeup pin WKUP2 polarity
-0x4000700C C   FIELD 02w01 WP3: Wakeup pin WKUP3 polarity
 0x4000700C C   FIELD 03w01 WP4: Wakeup pin WKUP4 polarity
 0x4000700C C   FIELD 04w01 WP5: Wakeup pin WKUP5 polarity
 0x4000700C C   FIELD 05w01 WP6: WKUP6 wakeup pin polarity
@@ -746,7 +742,6 @@
 0x40007010 B  REGISTER SR1 (ro): Power status register 1
 0x40007010 C   FIELD 00w01 WUF1: Wakeup flag 1
 0x40007010 C   FIELD 01w01 WUF2: Wakeup flag 2
-0x40007010 C   FIELD 02w01 WUF3: Wakeup flag 3
 0x40007010 C   FIELD 03w01 WUF4: Wakeup flag 4
 0x40007010 C   FIELD 04w01 WUF5: Wakeup flag 5
 0x40007010 C   FIELD 05w01 WUF6: Wakeup flag 6
@@ -760,7 +755,6 @@
 0x40007018 B  REGISTER SCR (wo): Power status clear register
 0x40007018 C   FIELD 00w01 CWUF1: Clear wakeup flag 1
 0x40007018 C   FIELD 01w01 CWUF2: Clear wakeup flag 2
-0x40007018 C   FIELD 02w01 CWUF3: Clear wakeup flag 3
 0x40007018 C   FIELD 03w01 CWUF4: Clear wakeup flag 4
 0x40007018 C   FIELD 04w01 CWUF5: Clear wakeup flag 5
 0x40007018 C   FIELD 05w01 CWUF6: Clear wakeup flag 6
@@ -834,36 +828,14 @@
 0x4000702C C   FIELD 14w01 PD14: Port B pull-down bit y (y=0..15)
 0x4000702C C   FIELD 15w01 PD15: Port B pull-down bit y (y=0..15)
 0x40007030 B  REGISTER PUCRC (rw): Power Port C pull-up control register
-0x40007030 C   FIELD 00w01 PU0: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 01w01 PU1: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 02w01 PU2: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 03w01 PU3: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 04w01 PU4: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 05w01 PU5: Port C pull-up bit y (y=0..15)
 0x40007030 C   FIELD 06w01 PU6: Port C pull-up bit y (y=0..15)
 0x40007030 C   FIELD 07w01 PU7: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 08w01 PU8: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 09w01 PU9: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 10w01 PU10: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 11w01 PU11: Port C pull-up bit y (y=0..15)
-0x40007030 C   FIELD 12w01 PU12: Port C pull-up bit y (y=0..15)
 0x40007030 C   FIELD 13w01 PU13: Port C pull-up bit y (y=0..15)
 0x40007030 C   FIELD 14w01 PU14: Port C pull-up bit y (y=0..15)
 0x40007030 C   FIELD 15w01 PU15: Port C pull-up bit y (y=0..15)
 0x40007034 B  REGISTER PDCRC (rw): Power Port C pull-down control register
-0x40007034 C   FIELD 00w01 PD0: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 01w01 PD1: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 02w01 PD2: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 03w01 PD3: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 04w01 PD4: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 05w01 PD5: Port C pull-down bit y (y=0..15)
 0x40007034 C   FIELD 06w01 PD6: Port C pull-down bit y (y=0..15)
 0x40007034 C   FIELD 07w01 PD7: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 08w01 PD8: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 09w01 PD9: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 10w01 PD10: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 11w01 PD11: Port C pull-down bit y (y=0..15)
-0x40007034 C   FIELD 12w01 PD12: Port C pull-down bit y (y=0..15)
 0x40007034 C   FIELD 13w01 PD13: Port C pull-down bit y (y=0..15)
 0x40007034 C   FIELD 14w01 PD14: Port C pull-down bit y (y=0..15)
 0x40007034 C   FIELD 15w01 PD15: Port C pull-down bit y (y=0..15)
@@ -872,99 +844,19 @@
 0x40007038 C   FIELD 01w01 PU1: Port D pull-up bit y (y=0..15)
 0x40007038 C   FIELD 02w01 PU2: Port D pull-up bit y (y=0..15)
 0x40007038 C   FIELD 03w01 PU3: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 04w01 PU4: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 05w01 PU5: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 06w01 PU6: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 07w01 PU7: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 08w01 PU8: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 09w01 PU9: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 10w01 PU10: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 11w01 PU11: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 12w01 PU12: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 13w01 PU13: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 14w01 PU14: Port D pull-up bit y (y=0..15)
-0x40007038 C   FIELD 15w01 PU15: Port D pull-up bit y (y=0..15)
 0x4000703C B  REGISTER PDCRD (rw): Power Port D pull-down control register
 0x4000703C C   FIELD 00w01 PD0: Port D pull-down bit y (y=0..15)
 0x4000703C C   FIELD 01w01 PD1: Port D pull-down bit y (y=0..15)
 0x4000703C C   FIELD 02w01 PD2: Port D pull-down bit y (y=0..15)
 0x4000703C C   FIELD 03w01 PD3: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 04w01 PD4: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 05w01 PD5: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 06w01 PD6: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 07w01 PD7: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 08w01 PD8: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 09w01 PD9: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 10w01 PD10: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 11w01 PD11: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 12w01 PD12: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 13w01 PD13: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 14w01 PD14: Port D pull-down bit y (y=0..15)
-0x4000703C C   FIELD 15w01 PD15: Port D pull-down bit y (y=0..15)
-0x40007040 B  REGISTER PUCRE (rw): Power Port E pull-UP control register
-0x40007040 C   FIELD 00w01 PU0: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 01w01 PU1: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 02w01 PU2: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 03w01 PU3: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 04w01 PU4: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 05w01 PU5: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 06w01 PU6: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 07w01 PU7: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 08w01 PU8: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 09w01 PU9: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 10w01 PU10: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 11w01 PU11: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 12w01 PU12: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 13w01 PU13: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 14w01 PU14: Port E pull-up bit y (y=0..15)
-0x40007040 C   FIELD 15w01 PU15: Port E pull-up bit y (y=0..15)
-0x40007044 B  REGISTER PDCRE (rw): Power Port E pull-down control register
-0x40007044 C   FIELD 00w01 PD0: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 01w01 PD1: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 02w01 PD2: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 03w01 PD3: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 04w01 PD4: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 05w01 PD5: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 06w01 PD6: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 07w01 PD7: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 08w01 PD8: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 09w01 PD9: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 10w01 PD10: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 11w01 PD11: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 12w01 PD12: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 13w01 PD13: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 14w01 PD14: Port E pull-down bit y (y=0..15)
-0x40007044 C   FIELD 15w01 PD15: Port E pull-down bit y (y=0..15)
 0x40007048 B  REGISTER PUCRF (rw): Power Port F pull-up control register
 0x40007048 C   FIELD 00w01 PU0: Port F pull-up bit y (y=0..15)
 0x40007048 C   FIELD 01w01 PU1: Port F pull-up bit y (y=0..15)
 0x40007048 C   FIELD 02w01 PU2: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 03w01 PU3: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 04w01 PU4: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 05w01 PU5: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 06w01 PU6: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 07w01 PU7: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 08w01 PU8: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 09w01 PU9: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 10w01 PU10: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 11w01 PU11: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 12w01 PU12: Port F pull-up bit y (y=0..15)
-0x40007048 C   FIELD 13w01 PU13: Port F pull-up bit y (y=0..15)
 0x4000704C B  REGISTER PDCRF (rw): Power Port F pull-down control register
 0x4000704C C   FIELD 00w01 PD0: Port F pull-down bit y (y=0..15)
 0x4000704C C   FIELD 01w01 PD1: Port F pull-down bit y (y=0..15)
 0x4000704C C   FIELD 02w01 PD2: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 03w01 PD3: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 04w01 PD4: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 05w01 PD5: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 06w01 PD6: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 07w01 PD7: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 08w01 PD8: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 09w01 PD9: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 10w01 PD10: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 11w01 PD11: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 12w01 PD12: Port F pull-down bit y (y=0..15)
-0x4000704C C   FIELD 13w01 PD13: Port F pull-down bit y (y=0..15)
 0x4000B000 A PERIPHERAL TAMP
 0x4000B000 B  REGISTER CR1: TAMP control register 1
 0x4000B000 C   FIELD 00w01 TAMP1E (rw): Tamper detection on TAMP_IN1 enable
