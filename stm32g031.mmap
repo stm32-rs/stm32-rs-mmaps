@@ -2448,14 +2448,14 @@
 0x40021000 B  REGISTER CR (rw): Clock control register
 0x40021000 C   FIELD 08w01 HSION: HSI16 clock enable
 0x40021000 C   FIELD 09w01 HSIKERON: HSI16 always enable for peripheral kernels
-0x40021000 C   FIELD 10w01 HSIRDY: HSI16 clock ready flag
+0x40021000 C   FIELD 10w01 HSIRDY (ro): HSI16 clock ready flag
 0x40021000 C   FIELD 11w03 HSIDIV: HSI16 clock division factor
 0x40021000 C   FIELD 16w01 HSEON: HSE clock enable
-0x40021000 C   FIELD 17w01 HSERDY: HSE clock ready flag
+0x40021000 C   FIELD 17w01 HSERDY (ro): HSE clock ready flag
 0x40021000 C   FIELD 18w01 HSEBYP: HSE crystal oscillator bypass
 0x40021000 C   FIELD 19w01 CSSON: Clock security system enable
 0x40021000 C   FIELD 24w01 PLLON: PLL enable
-0x40021000 C   FIELD 25w01 PLLRDY: PLL clock ready flag
+0x40021000 C   FIELD 25w01 PLLRDY (ro): PLL clock ready flag
 0x40021004 B  REGISTER ICSCR: Internal clock sources calibration register
 0x40021004 C   FIELD 00w08 HSICAL (ro): HSI16 clock calibration
 0x40021004 C   FIELD 08w07 HSITRIM (rw): HSI16 clock trimming
@@ -2464,8 +2464,8 @@
 0x40021008 C   FIELD 03w03 SWS (ro): System clock switch status
 0x40021008 C   FIELD 08w04 HPRE (rw): AHB prescaler
 0x40021008 C   FIELD 12w03 PPRE (rw): APB prescaler
-0x40021008 C   FIELD 24w03 MCOSEL (rw): Microcontroller clock output
-0x40021008 C   FIELD 28w03 MCOPRE (ro): Microcontroller clock output prescaler
+0x40021008 C   FIELD 24w04 MCOSEL (rw): Microcontroller clock output
+0x40021008 C   FIELD 28w04 MCOPRE (rw): Microcontroller clock output prescaler
 0x4002100C B  REGISTER PLLCFGR (rw): PLL configuration register
 0x4002100C C   FIELD 00w02 PLLSRC: PLL input clock source
 0x4002100C C   FIELD 04w03 PLLM: Division factor M of the PLL input clock divider
@@ -2481,13 +2481,13 @@
 0x40021018 C   FIELD 01w01 LSERDYIE: LSE ready interrupt enable
 0x40021018 C   FIELD 03w01 HSIRDYIE: HSI ready interrupt enable
 0x40021018 C   FIELD 04w01 HSERDYIE: HSE ready interrupt enable
-0x40021018 C   FIELD 05w01 PLLSYSRDYIE: PLL ready interrupt enable
+0x40021018 C   FIELD 05w01 PLLRDYIE: PLL ready interrupt enable
 0x4002101C B  REGISTER CIFR (ro): Clock interrupt flag register
 0x4002101C C   FIELD 00w01 LSIRDYF: LSI ready interrupt flag
 0x4002101C C   FIELD 01w01 LSERDYF: LSE ready interrupt flag
 0x4002101C C   FIELD 03w01 HSIRDYF: HSI ready interrupt flag
 0x4002101C C   FIELD 04w01 HSERDYF: HSE ready interrupt flag
-0x4002101C C   FIELD 05w01 PLLSYSRDYF: PLL ready interrupt flag
+0x4002101C C   FIELD 05w01 PLLRDYF: PLL ready interrupt flag
 0x4002101C C   FIELD 08w01 CSSF: Clock security system interrupt flag
 0x4002101C C   FIELD 09w01 LSECSSF: LSE Clock security system interrupt flag
 0x40021020 B  REGISTER CICR (wo): Clock interrupt clear register
@@ -2495,7 +2495,7 @@
 0x40021020 C   FIELD 01w01 LSERDYC: LSE ready interrupt clear
 0x40021020 C   FIELD 03w01 HSIRDYC: HSI ready interrupt clear
 0x40021020 C   FIELD 04w01 HSERDYC: HSE ready interrupt clear
-0x40021020 C   FIELD 05w01 PLLSYSRDYC: PLL ready interrupt clear
+0x40021020 C   FIELD 05w01 PLLRDYC: PLL ready interrupt clear
 0x40021020 C   FIELD 08w01 CSSC: Clock security system interrupt clear
 0x40021020 C   FIELD 09w01 LSECSSC: LSE Clock security system interrupt clear
 0x40021024 B  REGISTER IOPRSTR (rw): GPIO reset register
@@ -2607,11 +2607,11 @@
 0x40021054 C   FIELD 30w02 ADCSEL: ADCs clock source selection
 0x4002105C B  REGISTER BDCR (rw): RTC domain control register
 0x4002105C C   FIELD 00w01 LSEON: LSE oscillator enable
-0x4002105C C   FIELD 01w01 LSERDY: LSE oscillator ready
+0x4002105C C   FIELD 01w01 LSERDY (ro): LSE oscillator ready
 0x4002105C C   FIELD 02w01 LSEBYP: LSE oscillator bypass
 0x4002105C C   FIELD 03w02 LSEDRV: LSE oscillator drive capability
 0x4002105C C   FIELD 05w01 LSECSSON: CSS on LSE enable
-0x4002105C C   FIELD 06w01 LSECSSD: CSS on LSE failure Detection
+0x4002105C C   FIELD 06w01 LSECSSD (ro): CSS on LSE failure Detection
 0x4002105C C   FIELD 08w02 RTCSEL: RTC clock source selection
 0x4002105C C   FIELD 15w01 RTCEN: RTC clock enable
 0x4002105C C   FIELD 16w01 BDRST: RTC domain software reset
@@ -2619,15 +2619,15 @@
 0x4002105C C   FIELD 25w01 LSCOSEL: Low-speed clock output selection
 0x40021060 B  REGISTER CSR (rw): Control/status register
 0x40021060 C   FIELD 00w01 LSION: LSI oscillator enable
-0x40021060 C   FIELD 01w01 LSIRDY: LSI oscillator ready
+0x40021060 C   FIELD 01w01 LSIRDY (ro): LSI oscillator ready
 0x40021060 C   FIELD 23w01 RMVF: Remove reset flags
-0x40021060 C   FIELD 25w01 OBLRSTF: Option byte loader reset flag
-0x40021060 C   FIELD 26w01 PINRSTF: Pin reset flag
-0x40021060 C   FIELD 27w01 PWRRSTF: BOR or POR/PDR flag
-0x40021060 C   FIELD 28w01 SFTRSTF: Software reset flag
-0x40021060 C   FIELD 29w01 IWDGRSTF: Independent window watchdog reset flag
-0x40021060 C   FIELD 30w01 WWDGRSTF: Window watchdog reset flag
-0x40021060 C   FIELD 31w01 LPWRRSTF: Low-power reset flag
+0x40021060 C   FIELD 25w01 OBLRSTF (ro): Option byte loader reset flag
+0x40021060 C   FIELD 26w01 PINRSTF (ro): Pin reset flag
+0x40021060 C   FIELD 27w01 PWRRSTF (ro): BOR or POR/PDR flag
+0x40021060 C   FIELD 28w01 SFTRSTF (ro): Software reset flag
+0x40021060 C   FIELD 29w01 IWDGRSTF (ro): Independent window watchdog reset flag
+0x40021060 C   FIELD 30w01 WWDGRSTF (ro): Window watchdog reset flag
+0x40021060 C   FIELD 31w01 LPWRRSTF (ro): Low-power reset flag
 0x40021800 A PERIPHERAL EXTI
 0x40021800 B  REGISTER RTSR1 (rw): EXTI rising trigger selection register
 0x40021800 C   FIELD 00w01 RT0: Rising trigger event configuration bit of Configurable Event input

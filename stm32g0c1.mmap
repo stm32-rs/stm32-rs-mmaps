@@ -4865,7 +4865,7 @@
 0x40021000 C   FIELD 10w01 HSIRDY (ro): HSI16 clock ready flag
 0x40021000 C   FIELD 11w03 HSIDIV: HSI16 clock division factor
 0x40021000 C   FIELD 16w01 HSEON: HSE clock enable
-0x40021000 C   FIELD 17w01 HSERDY: HSE clock ready flag
+0x40021000 C   FIELD 17w01 HSERDY (ro): HSE clock ready flag
 0x40021000 C   FIELD 18w01 HSEBYP: HSE crystal oscillator bypass
 0x40021000 C   FIELD 19w01 CSSON: Clock security system enable
 0x40021000 C   FIELD 22w01 HSI48ON (rw): HSI48ON
@@ -4887,7 +4887,7 @@
 0x4002100C B  REGISTER PLLCFGR (rw): PLL configuration register
 0x4002100C C   FIELD 00w02 PLLSRC: PLL input clock source
 0x4002100C C   FIELD 04w03 PLLM: Division factor M of the PLL input clock divider
-0x4002100C C   FIELD 08w08 PLLN: PLL frequency multiplication factor N
+0x4002100C C   FIELD 08w07 PLLN: PLL frequency multiplication factor N
 0x4002100C C   FIELD 16w01 PLLPEN: PLLPCLK clock output enable
 0x4002100C C   FIELD 17w05 PLLP: PLL VCO division factor P for PLLPCLK clock output
 0x4002100C C   FIELD 24w01 PLLQEN: PLLQCLK clock output enable
@@ -4899,16 +4899,17 @@
 0x40021018 B  REGISTER CIER (rw): Clock interrupt enable register
 0x40021018 C   FIELD 00w01 LSIRDYIE: LSI ready interrupt enable
 0x40021018 C   FIELD 01w01 LSERDYIE: LSE ready interrupt enable
+0x40021018 C   FIELD 02w01 HSI48RDYIE (rw): HSI48 ready interrupt enable
 0x40021018 C   FIELD 03w01 HSIRDYIE: HSI ready interrupt enable
 0x40021018 C   FIELD 04w01 HSERDYIE: HSE ready interrupt enable
-0x40021018 C   FIELD 05w01 PLLSYSRDYIE: PLL ready interrupt enable
+0x40021018 C   FIELD 05w01 PLLRDYIE: PLL ready interrupt enable
 0x4002101C B  REGISTER CIFR (ro): Clock interrupt flag register
 0x4002101C C   FIELD 00w01 LSIRDYF: LSI ready interrupt flag
 0x4002101C C   FIELD 01w01 LSERDYF: LSE ready interrupt flag
 0x4002101C C   FIELD 02w01 HSI48RDYF: HSI48RDYF
 0x4002101C C   FIELD 03w01 HSIRDYF: HSI ready interrupt flag
 0x4002101C C   FIELD 04w01 HSERDYF: HSE ready interrupt flag
-0x4002101C C   FIELD 05w01 PLLSYSRDYF: PLL ready interrupt flag
+0x4002101C C   FIELD 05w01 PLLRDYF: PLL ready interrupt flag
 0x4002101C C   FIELD 08w01 CSSF: Clock security system interrupt flag
 0x4002101C C   FIELD 09w01 LSECSSF: LSE Clock security system interrupt flag
 0x40021020 B  REGISTER CICR (wo): Clock interrupt clear register
@@ -4917,7 +4918,7 @@
 0x40021020 C   FIELD 02w01 HSI48RDYC: HSI48RDYC
 0x40021020 C   FIELD 03w01 HSIRDYC: HSI ready interrupt clear
 0x40021020 C   FIELD 04w01 HSERDYC: HSE ready interrupt clear
-0x40021020 C   FIELD 05w01 PLLSYSRDYC: PLL ready interrupt clear
+0x40021020 C   FIELD 05w01 PLLRDYC: PLL ready interrupt clear
 0x40021020 C   FIELD 08w01 CSSC: Clock security system interrupt clear
 0x40021020 C   FIELD 09w01 LSECSSC: LSE Clock security system interrupt clear
 0x40021024 B  REGISTER IOPRSTR (rw): I/O port reset register
@@ -5058,7 +5059,7 @@
 0x4002104C C   FIELD 13w01 USBSMEN: USB clock enable during Sleep mode
 0x4002104C C   FIELD 14w01 SPI2SMEN: SPI2 clock enable during Sleep mode
 0x4002104C C   FIELD 15w01 SPI3SMEN: SPI3 clock enable during Sleep mode
-0x4002104C C   FIELD 16w01 CRSSSMEN: CRSS clock enable during Sleep mode
+0x4002104C C   FIELD 16w01 CRSSMEN: CRSS clock enable during Sleep mode
 0x4002104C C   FIELD 17w01 USART2SMEN: USART2 clock enable during Sleep mode
 0x4002104C C   FIELD 18w01 USART3SMEN: USART3 clock enable during Sleep mode
 0x4002104C C   FIELD 19w01 USART4SMEN: USART4 clock enable during Sleep mode
