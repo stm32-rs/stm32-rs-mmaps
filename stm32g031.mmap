@@ -1159,24 +1159,18 @@
 0x40009400 C   FIELD 02w01 EXTTRIG: External trigger edge event
 0x40009400 C   FIELD 03w01 CMPOK: Compare register update OK
 0x40009400 C   FIELD 04w01 ARROK: Autoreload register update OK
-0x40009400 C   FIELD 05w01 UP: Counter direction change down to up
-0x40009400 C   FIELD 06w01 DOWN: Counter direction change up to down
 0x40009404 B  REGISTER ICR (wo): Interrupt Clear Register
 0x40009404 C   FIELD 00w01 CMPMCF: compare match Clear Flag
 0x40009404 C   FIELD 01w01 ARRMCF: Autoreload match Clear Flag
 0x40009404 C   FIELD 02w01 EXTTRIGCF: External trigger valid edge Clear Flag
 0x40009404 C   FIELD 03w01 CMPOKCF: Compare register update OK Clear Flag
 0x40009404 C   FIELD 04w01 ARROKCF: Autoreload register update OK Clear Flag
-0x40009404 C   FIELD 05w01 UPCF: Direction change to UP Clear Flag
-0x40009404 C   FIELD 06w01 DOWNCF: Direction change to down Clear Flag
 0x40009408 B  REGISTER IER (rw): Interrupt Enable Register
 0x40009408 C   FIELD 00w01 CMPMIE: Compare match Interrupt Enable
 0x40009408 C   FIELD 01w01 ARRMIE: Autoreload match Interrupt Enable
 0x40009408 C   FIELD 02w01 EXTTRIGIE: External trigger valid edge Interrupt Enable
 0x40009408 C   FIELD 03w01 CMPOKIE: Compare register update OK Interrupt Enable
 0x40009408 C   FIELD 04w01 ARROKIE: Autoreload register update OK Interrupt Enable
-0x40009408 C   FIELD 05w01 UPIE: Direction change to UP Interrupt Enable
-0x40009408 C   FIELD 06w01 DOWNIE: Direction change to down Interrupt Enable
 0x4000940C B  REGISTER CFGR (rw): Configuration Register
 0x4000940C C   FIELD 00w01 CKSEL: Clock selector
 0x4000940C C   FIELD 01w02 CKPOL: Clock Polarity
@@ -1190,22 +1184,12 @@
 0x4000940C C   FIELD 21w01 WAVPOL: Waveform shape polarity
 0x4000940C C   FIELD 22w01 PRELOAD: Registers update mode
 0x4000940C C   FIELD 23w01 COUNTMODE: counter mode enabled
-0x4000940C C   FIELD 24w01 ENC: Encoder mode enable
-0x40009410 B  REGISTER CR (rw): Control Register
-0x40009410 C   FIELD 00w01 ENABLE: LPTIM Enable
-0x40009410 C   FIELD 01w01 SNGSTRT: LPTIM start in single mode
-0x40009410 C   FIELD 02w01 CNTSTRT: Timer start in continuous mode
-0x40009410 C   FIELD 03w01 COUNTRST: Counter reset
-0x40009410 C   FIELD 04w01 RSTARE: Reset after read enable
-0x40009414 B  REGISTER CMP (rw): Compare Register
-0x40009414 C   FIELD 00w16 CMP: Compare value
-0x40009418 B  REGISTER ARR (rw): Autoreload Register
-0x40009418 C   FIELD 00w16 ARR: Auto reload value
-0x4000941C B  REGISTER CNT (ro): Counter Register
-0x4000941C C   FIELD 00w16 CNT: Counter value
+0x40009410 B  REGISTER CR (=LPTIM1.CR): Control Register
+0x40009414 B  REGISTER CMP (=LPTIM1.CMP): Compare Register
+0x40009418 B  REGISTER ARR (=LPTIM1.ARR): Autoreload Register
+0x4000941C B  REGISTER CNT (=LPTIM1.CNT): Counter Register
 0x40009424 B  REGISTER CFGR2 (rw): LPTIM configuration register 2
 0x40009424 C   FIELD 00w02 IN1SEL: LPTIMx Input 1 selection
-0x40009424 C   FIELD 04w02 IN2SEL: LPTIM1 Input 2 selection
 0x4000B000 A PERIPHERAL TAMP
 0x4000B000 B  REGISTER CR1 (rw): control register 1
 0x4000B000 C   FIELD 00w01 TAMP1E: TAMP1E
@@ -3348,6 +3332,8 @@ INTERRUPT 013: TIM1_BRK_UP_TRG_COM (TIM1): TIM1 break, update, trigger
 INTERRUPT 014: TIM1_CC (TIM1): TIM1 Capture Compare interrupt
 INTERRUPT 015: TIM2 (TIM2): TIM2 global interrupt
 INTERRUPT 016: TIM3 (TIM2): TIM3 global interrupt
+INTERRUPT 017: LPTIM1 (LPTIM1): LPTIM1 global interrupt
+INTERRUPT 018: LPTIM2 (LPTIM2): LPTIM2 global interrupt
 INTERRUPT 019: TIM14 (TIM14): TIM14 global interrupt
 INTERRUPT 021: TIM16 (TIM16): TIM16 global interrupt
 INTERRUPT 022: TIM17 (TIM17): TIM17 global interrupt
