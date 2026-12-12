@@ -134,6 +134,7 @@
 0x40000468 B  REGISTER TISEL (rw): TIM alternate function option register 1
 0x40000468 C   FIELD 00w04 TI1SEL: TI1SEL
 0x40000468 C   FIELD 08w04 TI2SEL: TI2SEL
+0x40000468 C   FIELD 16w04 TI3SEL (rw): TI3[0] to TI3[15] input selection
 0x40002000 A PERIPHERAL TIM14
 0x40002000 B  REGISTER CR1 (rw): control register 1
 0x40002000 C   FIELD 00w01 CEN: Counter enable
@@ -162,7 +163,6 @@
 0x40002018 C   FIELD 03w01 OC1PE: Output compare 1 preload enable
 0x40002018 C   FIELD 04w03 OC1M: Output compare 1 mode
 0x40002018 C   FIELD 04w04 IC1F: Input capture 1 filter
-0x40002018 C   FIELD 07w01 OC1CE: Output compare 1 clear enable
 0x40002018 C   FIELD 16w01 OC1M_3: Output compare 1 mode, bit 3
 0x40002020 B  REGISTER CCER (rw): capture/compare enable register
 0x40002020 C   FIELD 00w01 CC1E: Capture/Compare 1 output enable
@@ -180,7 +180,7 @@
 0x40002034 B  REGISTER CCR1 (rw): capture/compare register
 0x40002034 C   FIELD 00w16 CCR: Capture/Compare value
 0x40002068 B  REGISTER TISEL (rw): TIM timer input selection register
-0x40002068 C   FIELD 00w04 TISEL: TI1[0] to TI1[15] input selection
+0x40002068 C   FIELD 00w04 TI1SEL: TI1[0] to TI1[15] input selection
 0x40002800 A PERIPHERAL RTC
 0x40002800 B  REGISTER TR: RTC time register
 0x40002800 C   FIELD 00w04 SU (rw): Second units in BCD format
@@ -1359,7 +1359,7 @@
 0x40012C44 C   FIELD 26w01 BKDSRM: Break Disarm
 0x40012C44 C   FIELD 27w01 BK2DSRM: Break2 Disarm
 0x40012C44 C   FIELD 28w01 BKBID: Break Bidirectional
-0x40012C44 C   FIELD 29w01 BK2ID: Break2 bidirectional
+0x40012C44 C   FIELD 29w01 BK2BID: Break2 bidirectional
 0x40012C48 B  REGISTER DCR (rw): DMA control register
 0x40012C48 C   FIELD 00w05 DBA: DMA base address
 0x40012C48 C   FIELD 08w05 DBL: DMA burst length
@@ -1386,16 +1386,15 @@
 0x40012C60 B  REGISTER AF1 (rw): DMA address for full transfer
 0x40012C60 C   FIELD 00w01 BKINE: BRK BKIN input enable
 0x40012C60 C   FIELD 09w01 BKINP: BRK BKIN input polarity
-0x40012C60 C   FIELD 14w03 ETRSEL: ETR source selection
+0x40012C60 C   FIELD 14w04 ETRSEL: ETR source selection
 0x40012C64 B  REGISTER AF2 (rw): DMA address for full transfer
 0x40012C64 C   FIELD 00w01 BK2INE: BRK2 BKIN input enable
-0x40012C64 C   FIELD 08w01 BK2DFBK0E: BRK2 DFSDM_BREAK0 enable
 0x40012C64 C   FIELD 09w01 BK2INP: BRK2 BKIN input polarity
 0x40012C68 B  REGISTER TISEL (rw): TIM1 timer input selection register
-0x40012C68 C   FIELD 00w04 TI1SEL3_0: selects TI1[0] to TI1[15] input
-0x40012C68 C   FIELD 08w04 TI2SEL3_0: selects TI2[0] to TI2[15] input
-0x40012C68 C   FIELD 16w04 TI3SEL3_0: selects TI3[0] to TI3[15] input
-0x40012C68 C   FIELD 24w04 TI4SEL3_0: selects TI4[0] to TI4[15] input
+0x40012C68 C   FIELD 00w04 TI1SEL (rw): selects TI1[0] to TI1[15] input
+0x40012C68 C   FIELD 08w04 TI2SEL (rw): selects TI2[0] to TI2[15] input
+0x40012C68 C   FIELD 16w04 TI3SEL (rw): selects TI3[0] to TI3[15] input
+0x40012C68 C   FIELD 24w04 TI4SEL (rw): selects TI4[0] to TI4[15] input
 0x40013000 A PERIPHERAL SPI1
 0x40013000 B  REGISTER CR1 (rw): control register 1
 0x40013000 C   FIELD 00w01 CPHA: Clock phase
