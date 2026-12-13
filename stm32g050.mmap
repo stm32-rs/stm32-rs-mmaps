@@ -134,7 +134,7 @@
 0x40000468 B  REGISTER TISEL (rw): TIM alternate function option register 1
 0x40000468 C   FIELD 00w04 TI1SEL (rw): TI1[0] to TI1[15] input selection These bits select the TI1[0] to TI1[15] input source. Others: Reserved
 0x40000468 C   FIELD 08w04 TI2SEL (rw): TI2[0] to TI2[15] input selection These bits select the TI2[0] to TI2[15] input source. Others: Reserved
-0x40000468 C   FIELD 16w04 TI3SEL (rw): TI3[0] to TI3[15] input selection These bits select the TI3[0] to TI3[15] input source. Others: Reserved
+0x40000468 C   FIELD 16w04 TI3SEL (rw): TI3[0] to TI3[15] input selection
 0x40001000 A PERIPHERAL TIM6
 0x40001000 B  REGISTER CR1 (rw): control register 1
 0x40001000 C   FIELD 00w01 CEN (rw): Counter enable Note: Gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
@@ -1454,10 +1454,10 @@
 0x40012C64 C   FIELD 00w01 BK2INE (rw): BRK2 BKIN input enable This bit enables the BKIN2 alternate function input for the timer's BRK2 input. BKIN2 input is 'ORed' with the other BRK2 sources. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
 0x40012C64 C   FIELD 09w01 BK2INP (rw): BRK2 BKIN2 input polarity This bit selects the BKIN2 alternate function input sensitivity. It must be programmed together with the BK2P polarity bit. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
 0x40012C68 B  REGISTER TISEL (rw): TIM1 timer input selection register
-0x40012C68 C   FIELD 00w04 TI1SEL (rw): selects TI1[0] to TI1[15] input Others: Reserved
-0x40012C68 C   FIELD 08w04 TI2SEL (rw): selects TI2[0] to TI2[15] input Others: Reserved
-0x40012C68 C   FIELD 16w04 TI3SEL (rw): selects TI3[0] to TI3[15] input Others: Reserved
-0x40012C68 C   FIELD 24w04 TI4SEL (rw): selects TI4[0] to TI4[15] input Others: Reserved
+0x40012C68 C   FIELD 00w04 TI1SEL (rw): selects TI1[0] to TI1[15] input
+0x40012C68 C   FIELD 08w04 TI2SEL (rw): selects TI2[0] to TI2[15] input
+0x40012C68 C   FIELD 16w04 TI3SEL (rw): selects TI3[0] to TI3[15] input
+0x40012C68 C   FIELD 24w04 TI4SEL (rw): selects TI4[0] to TI4[15] input
 0x40013000 A PERIPHERAL SPI1
 0x40013000 B  REGISTER CR1: 
 0x40013000 C   FIELD 00w01 CPHA (rw): Clock phase Note: This bit should not be changed when communication is ongoing. This bit is not used in I2S mode and SPI TI mode except the case when CRC is applied at TI mode.
@@ -1709,7 +1709,7 @@
 0x40014014 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
 0x40014014 C   FIELD 01w01 CC1G (wo): Capture/compare 1 generation
 0x40014014 C   FIELD 02w01 CC2G (wo): Capture/compare 2 generation
-0x40014014 C   FIELD 05w01 COMG (rw): Capture/Compare control update generation This bit can be set by software, it is automatically cleared by hardware. Note: This bit acts only on channels that have a complementary output.
+0x40014014 C   FIELD 05w01 COMG (wo): Capture/Compare control update generation This bit can be set by software, it is automatically cleared by hardware. Note: This bit acts only on channels that have a complementary output.
 0x40014014 C   FIELD 06w01 TG (wo): Trigger generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
 0x40014014 C   FIELD 07w01 BG (wo): Break generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
 0x40014018 B  REGISTER CCMR1_Input (rw): capture/compare mode register 1 (input mode)
