@@ -2299,7 +2299,7 @@
 0x40020064 C   FIELD 00w32 MA (rw): peripheral address It contains the base address of the memory from/to which the data will be read/written. When MSIZE[1:0]=01 (16 bits), bit 0 of MA[31:0] is ignored. Access is automatically aligned to a half-word address. When MSIZE=10 (32 bits), bits 1 and 0 of MA[31:0] are ignored. Access is automatically aligned to a word address. In memory-to-memory mode, this register identifies the memory source address if DIR=1 and the memory destination address if DIR=0. In peripheral-to-peripheral mode, this register identifies the peripheral source address DIR=1 and the peripheral destination address if DIR=0. Note: this register is set and cleared by software. It must not be written when the channel is enabled (EN = 1). It is not read-only when the channel is enabled (EN=1).
 0x40020800 A PERIPHERAL DMAMUX
 0x40020800 B  REGISTER CCR0 (rw): DMA Multiplexer Channel 0 Control register
-0x40020800 C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
+0x40020800 C   FIELD 00w07 DMAREQ_ID: Input DMA request line selected
 0x40020800 C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
 0x40020800 C   FIELD 09w01 EGE: Event generation enable/disable
 0x40020800 C   FIELD 16w01 SE: Synchronous operating mode enable/disable
@@ -2307,7 +2307,7 @@
 0x40020800 C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
 0x40020800 C   FIELD 24w05 SYNC_ID: Synchronization input selected
 0x40020804 B  REGISTER CCR1 (rw): DMA Multiplexer Channel 1 Control register
-0x40020804 C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
+0x40020804 C   FIELD 00w07 DMAREQ_ID: Input DMA request line selected
 0x40020804 C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
 0x40020804 C   FIELD 09w01 EGE: Event generation enable/disable
 0x40020804 C   FIELD 16w01 SE: Synchronous operating mode enable/disable
@@ -2315,7 +2315,7 @@
 0x40020804 C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
 0x40020804 C   FIELD 24w05 SYNC_ID: Synchronization input selected
 0x40020808 B  REGISTER CCR2 (rw): DMA Multiplexer Channel 2 Control register
-0x40020808 C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
+0x40020808 C   FIELD 00w07 DMAREQ_ID: Input DMA request line selected
 0x40020808 C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
 0x40020808 C   FIELD 09w01 EGE: Event generation enable/disable
 0x40020808 C   FIELD 16w01 SE: Synchronous operating mode enable/disable
@@ -2323,7 +2323,7 @@
 0x40020808 C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
 0x40020808 C   FIELD 24w05 SYNC_ID: Synchronization input selected
 0x4002080C B  REGISTER CCR3 (rw): DMA Multiplexer Channel 3 Control register
-0x4002080C C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
+0x4002080C C   FIELD 00w07 DMAREQ_ID: Input DMA request line selected
 0x4002080C C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
 0x4002080C C   FIELD 09w01 EGE: Event generation enable/disable
 0x4002080C C   FIELD 16w01 SE: Synchronous operating mode enable/disable
@@ -2331,45 +2331,25 @@
 0x4002080C C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
 0x4002080C C   FIELD 24w05 SYNC_ID: Synchronization input selected
 0x40020810 B  REGISTER CCR4 (rw): DMA Multiplexer Channel 4 Control register
-0x40020810 C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
+0x40020810 C   FIELD 00w07 DMAREQ_ID: Input DMA request line selected
 0x40020810 C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
 0x40020810 C   FIELD 09w01 EGE: Event generation enable/disable
 0x40020810 C   FIELD 16w01 SE: Synchronous operating mode enable/disable
 0x40020810 C   FIELD 17w02 SPOL: Synchronization event type selector Defines the synchronization event on the selected synchronization input:
 0x40020810 C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
 0x40020810 C   FIELD 24w05 SYNC_ID: Synchronization input selected
-0x40020814 B  REGISTER CCR5 (rw): DMA Multiplexer Channel 5 Control register
-0x40020814 C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
-0x40020814 C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
-0x40020814 C   FIELD 09w01 EGE: Event generation enable/disable
-0x40020814 C   FIELD 16w01 SE: Synchronous operating mode enable/disable
-0x40020814 C   FIELD 17w02 SPOL: Synchronization event type selector Defines the synchronization event on the selected synchronization input:
-0x40020814 C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
-0x40020814 C   FIELD 24w05 SYNC_ID: Synchronization input selected
-0x40020818 B  REGISTER CCR6 (rw): DMA Multiplexer Channel 6 Control register
-0x40020818 C   FIELD 00w08 DMAREQ_ID: Input DMA request line selected
-0x40020818 C   FIELD 08w01 SOIE: Interrupt enable at synchronization event overrun
-0x40020818 C   FIELD 09w01 EGE: Event generation enable/disable
-0x40020818 C   FIELD 16w01 SE: Synchronous operating mode enable/disable
-0x40020818 C   FIELD 17w02 SPOL: Synchronization event type selector Defines the synchronization event on the selected synchronization input:
-0x40020818 C   FIELD 19w05 NBREQ: Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.
-0x40020818 C   FIELD 24w05 SYNC_ID: Synchronization input selected
 0x40020880 B  REGISTER CSR (ro): DMAMUX request line multiplexer interrupt channel status register
 0x40020880 C   FIELD 00w01 SOF0: Synchronization Overrun Flag 0
 0x40020880 C   FIELD 01w01 SOF1: Synchronization Overrun Flag 1
 0x40020880 C   FIELD 02w01 SOF2: Synchronization Overrun Flag 2
 0x40020880 C   FIELD 03w01 SOF3: Synchronization Overrun Flag 3
 0x40020880 C   FIELD 04w01 SOF4: Synchronization Overrun Flag 4
-0x40020880 C   FIELD 05w01 SOF5: Synchronization Overrun Flag 5
-0x40020880 C   FIELD 06w01 SOF6: Synchronization Overrun Flag 6
 0x40020884 B  REGISTER CFR (wo): DMAMUX request line multiplexer interrupt clear flag register
 0x40020884 C   FIELD 00w01 CSOF0: Synchronization Clear Overrun Flag 0
 0x40020884 C   FIELD 01w01 CSOF1: Synchronization Clear Overrun Flag 1
 0x40020884 C   FIELD 02w01 CSOF2: Synchronization Clear Overrun Flag 2
 0x40020884 C   FIELD 03w01 CSOF3: Synchronization Clear Overrun Flag 3
 0x40020884 C   FIELD 04w01 CSOF4: Synchronization Clear Overrun Flag 4
-0x40020884 C   FIELD 05w01 CSOF5: Synchronization Clear Overrun Flag 5
-0x40020884 C   FIELD 06w01 CSOF6: Synchronization Clear Overrun Flag 6
 0x40020900 B  REGISTER RGCR0 (rw): DMAMux - DMA request generator channel x control register
 0x40020900 C   FIELD 00w05 SIG_ID: DMA request trigger input selected
 0x40020900 C   FIELD 08w01 OIE: Interrupt enable at trigger event overrun
