@@ -1,375 +1,232 @@
 0x40000400 A PERIPHERAL TIM3
-0x40000400 B  REGISTER CR1 (rw): control register 1
-0x40000400 C   FIELD 00w01 CEN (rw): Counter enable Note: External clock, gated mode and encoder mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
-0x40000400 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
-0x40000400 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
-0x40000400 C   FIELD 03w01 OPM (rw): One-pulse mode
-0x40000400 C   FIELD 04w01 DIR (rw): Direction Note: This bit is read only when the timer is configured in Center-aligned mode or Encoder mode.
-0x40000400 C   FIELD 05w02 CMS (rw): Center-aligned mode selection Note: It is not allowed to switch from edge-aligned mode to center-aligned mode as long as the counter is enabled (CEN=1)
-0x40000400 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40000400 C   FIELD 08w02 CKD (rw): Clock division This bit-field indicates the division ratio between the timer clock (CK_INT) frequency and sampling clock used by the digital filters (ETR, TIx),
-0x40000400 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40000400 B  REGISTER CR1 (=TIM1.CR1): control register 1
 0x40000404 B  REGISTER CR2 (rw): control register 2
-0x40000404 C   FIELD 03w01 CCDS (rw): Capture/compare DMA selection
-0x40000404 C   FIELD 04w03 MMS (rw): Master mode selection These bits permit to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows: When the Counter Enable signal is controlled by the trigger input, there is a delay on TRGO, except if the master/slave mode is selected (see the MSM bit description in TIMx_SMCR register). Note: The clock of the slave timer or ADC must be enabled prior to receive events from the master timer, and must not be changed on-the-fly while triggers are received from the master timer.
-0x40000404 C   FIELD 07w01 TI1S (rw): TI1 selection
+0x40000404 C   FIELD 03w01 CCDS (=TIM1.CR2.CCDS) (rw): Capture/compare DMA selection
+0x40000404 C   FIELD 04w03 MMS (=TIM1.CR2.MMS) (rw): Master mode selection These bits permit to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows: When the Counter Enable signal is controlled by the trigger input, there is a delay on TRGO, except if the master/slave mode is selected (see the MSM bit description in TIMx_SMCR register). Note: The clock of the slave timer or ADC must be enabled prior to receive events from the master timer, and must not be changed on-the-fly while triggers are received from the master timer.
+0x40000404 C   FIELD 07w01 TI1S (=TIM1.CR2.TI1S) (rw): TI1 selection
 0x40000408 B  REGISTER SMCR (rw): slave mode control register
-0x40000408 C   FIELD 00w03 SMS (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
-0x40000408 C   FIELD 03w01 OCCS (rw): OCREF clear selection This bit is used to select the OCREF clear source
-0x40000408 C   FIELD 04w03 TS (rw): Trigger selection This bit-field selects the trigger input to be used to synchronize the counter. Others: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
-0x40000408 C   FIELD 07w01 MSM (rw): Master/Slave mode
-0x40000408 C   FIELD 08w04 ETF (rw): External trigger filter This bit-field then defines the frequency used to sample ETRP signal and the length of the digital filter applied to ETRP. The digital filter is made of an event counter in which N consecutive events are needed to validate a transition on the output:
-0x40000408 C   FIELD 12w02 ETPS (rw): External trigger prescaler External trigger signal ETRP frequency must be at most 1/4 of CK_INT frequency. A prescaler can be enabled to reduce ETRP frequency. It is useful when inputting fast external clocks.
-0x40000408 C   FIELD 14w01 ECE (rw): External clock enable This bit enables External clock mode 2. Note: Setting the ECE bit has the same effect as selecting external clock mode 1 with TRGI connected to ETRF (SMS=111 and TS=00111). It is possible to simultaneously use external clock mode 2 with the following slave modes: reset mode, gated mode and trigger mode. Nevertheless, TRGI must not be connected to ETRF in this case (TS bits must not be 00111). If external clock mode 1 and external clock mode 2 are enabled at the same time, the external clock input is ETRF.
-0x40000408 C   FIELD 15w01 ETP (rw): External trigger polarity This bit selects whether ETR or ETR is used for trigger operations
-0x40000408 C   FIELD 16w01 SMS_3 (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
+0x40000408 C   FIELD 00w03 SMS (=TIM1.SMCR.SMS) (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
+0x40000408 C   FIELD 03w01 OCCS (=TIM1.SMCR.OCCS) (rw): OCREF clear selection This bit is used to select the OCREF clear source
+0x40000408 C   FIELD 04w03 TS (=TIM1.SMCR.TS) (rw): Trigger selection This bit-field selects the trigger input to be used to synchronize the counter. Others: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
+0x40000408 C   FIELD 07w01 MSM (=TIM1.SMCR.MSM) (rw): Master/Slave mode
+0x40000408 C   FIELD 08w04 ETF (=TIM1.SMCR.ETF) (rw): External trigger filter This bit-field then defines the frequency used to sample ETRP signal and the length of the digital filter applied to ETRP. The digital filter is made of an event counter in which N consecutive events are needed to validate a transition on the output:
+0x40000408 C   FIELD 12w02 ETPS (=TIM1.SMCR.ETPS) (rw): External trigger prescaler External trigger signal ETRP frequency must be at most 1/4 of CK_INT frequency. A prescaler can be enabled to reduce ETRP frequency. It is useful when inputting fast external clocks.
+0x40000408 C   FIELD 14w01 ECE (=TIM1.SMCR.ECE) (rw): External clock enable This bit enables External clock mode 2. Note: Setting the ECE bit has the same effect as selecting external clock mode 1 with TRGI connected to ETRF (SMS=111 and TS=00111). It is possible to simultaneously use external clock mode 2 with the following slave modes: reset mode, gated mode and trigger mode. Nevertheless, TRGI must not be connected to ETRF in this case (TS bits must not be 00111). If external clock mode 1 and external clock mode 2 are enabled at the same time, the external clock input is ETRF.
+0x40000408 C   FIELD 15w01 ETP (=TIM1.SMCR.ETP) (rw): External trigger polarity This bit selects whether ETR or ETR is used for trigger operations
+0x40000408 C   FIELD 16w01 SMS_3 (=TIM1.SMCR.SMS_3) (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
 0x40000408 C   FIELD 20w02 TS2 (rw): Trigger selection This bit-field selects the trigger input to be used to synchronize the counter. Others: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
 0x4000040C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4000040C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4000040C C   FIELD 01w01 CC1IE (rw): Capture/Compare 1 interrupt enable
-0x4000040C C   FIELD 02w01 CC2IE (rw): Capture/Compare 2 interrupt enable
-0x4000040C C   FIELD 03w01 CC3IE (rw): Capture/Compare 3 interrupt enable
-0x4000040C C   FIELD 04w01 CC4IE (rw): Capture/Compare 4 interrupt enable
-0x4000040C C   FIELD 06w01 TIE (rw): Trigger interrupt enable
-0x4000040C C   FIELD 08w01 UDE (rw): Update DMA request enable
-0x4000040C C   FIELD 09w01 CC1DE (rw): Capture/Compare 1 DMA request enable
-0x4000040C C   FIELD 10w01 CC2DE (rw): Capture/Compare 2 DMA request enable
-0x4000040C C   FIELD 11w01 CC3DE (rw): Capture/Compare 3 DMA request enable
-0x4000040C C   FIELD 12w01 CC4DE (rw): Capture/Compare 4 DMA request enable
-0x4000040C C   FIELD 14w01 TDE (rw): Trigger DMA request enable
+0x4000040C C   FIELD 00w01 UIE (=TIM1.DIER.UIE) (rw): Update interrupt enable
+0x4000040C C   FIELD 01w01 CC1IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 1 interrupt enable
+0x4000040C C   FIELD 02w01 CC2IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 2 interrupt enable
+0x4000040C C   FIELD 03w01 CC3IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 3 interrupt enable
+0x4000040C C   FIELD 04w01 CC4IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 4 interrupt enable
+0x4000040C C   FIELD 06w01 TIE (=TIM1.DIER.TIE) (rw): Trigger interrupt enable
+0x4000040C C   FIELD 08w01 UDE (=TIM1.DIER.UDE) (rw): Update DMA request enable
+0x4000040C C   FIELD 09w01 CC1DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 1 DMA request enable
+0x4000040C C   FIELD 10w01 CC2DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 2 DMA request enable
+0x4000040C C   FIELD 11w01 CC3DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 3 DMA request enable
+0x4000040C C   FIELD 12w01 CC4DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 4 DMA request enable
+0x4000040C C   FIELD 14w01 TDE (=TIM1.DIER.TDE) (rw): Trigger DMA request enable
 0x40000410 B  REGISTER SR (rw): status register
-0x40000410 C   FIELD 00w01 UIF (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow or underflow and if UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by a trigger event (refer to the synchro control register description), if URS=0 and UDIS=0 in the TIMx_CR1 register.
-0x40000410 C   FIELD 01w01 CC1IF (rw): Capture/compare 1 interrupt flag
-0x40000410 C   FIELD 02w01 CC2IF (rw): Capture/compare 2 interrupt flag
-0x40000410 C   FIELD 03w01 CC3IF (rw): Capture/compare 3 interrupt flag
-0x40000410 C   FIELD 04w01 CC4IF (rw): Capture/compare 4 interrupt flag
-0x40000410 C   FIELD 06w01 TIF (rw): Trigger interrupt flag This flag is set by hardware on the TRG trigger event (active edge detected on TRGI input when the slave mode controller is enabled in all modes but gated mode. It is set when the counter starts or stops when gated mode is selected. It is cleared by software.
-0x40000410 C   FIELD 09w01 CC1OF (rw): Capture/Compare 1 overcapture flag
-0x40000410 C   FIELD 10w01 CC2OF (rw): Capture/Compare 2 overcapture flag
-0x40000410 C   FIELD 11w01 CC3OF (rw): Capture/Compare 3 overcapture flag
-0x40000410 C   FIELD 12w01 CC4OF (rw): Capture/Compare 4 overcapture flag
+0x40000410 C   FIELD 00w01 UIF (=TIM1.SR.UIF) (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow or underflow and if UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by a trigger event (refer to the synchro control register description), if URS=0 and UDIS=0 in the TIMx_CR1 register.
+0x40000410 C   FIELD 01w01 CC1IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 1 interrupt flag
+0x40000410 C   FIELD 02w01 CC2IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 2 interrupt flag
+0x40000410 C   FIELD 03w01 CC3IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 3 interrupt flag
+0x40000410 C   FIELD 04w01 CC4IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 4 interrupt flag
+0x40000410 C   FIELD 06w01 TIF (=TIM1.SR.TIF) (rw): Trigger interrupt flag This flag is set by hardware on the TRG trigger event (active edge detected on TRGI input when the slave mode controller is enabled in all modes but gated mode. It is set when the counter starts or stops when gated mode is selected. It is cleared by software.
+0x40000410 C   FIELD 09w01 CC1OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 1 overcapture flag
+0x40000410 C   FIELD 10w01 CC2OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 2 overcapture flag
+0x40000410 C   FIELD 11w01 CC3OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 3 overcapture flag
+0x40000410 C   FIELD 12w01 CC4OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 4 overcapture flag
 0x40000414 B  REGISTER EGR (wo): event generation register
-0x40000414 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40000414 C   FIELD 01w01 CC1G (wo): Capture/compare 1 generation
-0x40000414 C   FIELD 02w01 CC2G (wo): Capture/compare 2 generation
-0x40000414 C   FIELD 03w01 CC3G (wo): Capture/compare 3 generation
-0x40000414 C   FIELD 04w01 CC4G (wo): Capture/compare 4 generation
-0x40000414 C   FIELD 06w01 TG (wo): Trigger generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
-0x40000418 B  REGISTER CCMR1_Input (rw): capture/compare mode register 1 (input mode)
-0x40000418 B  REGISTER CCMR1_Output (rw): capture/compare mode register 1 (output mode)
-0x40000418 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 selection
-0x40000418 C   FIELD 00w02 CC1S: Capture/Compare 1 selection
-0x40000418 C   FIELD 02w01 OC1FE: Output compare 1 fast enable
-0x40000418 C   FIELD 02w02 IC1PSC: Input capture 1 prescaler
-0x40000418 C   FIELD 03w01 OC1PE (rw): Output compare 1 preload enable
-0x40000418 C   FIELD 04w03 OC1M (rw): Output compare 1 mode
-0x40000418 C   FIELD 04w04 IC1F: Input capture 1 filter
-0x40000418 C   FIELD 07w01 OC1CE (rw): Output compare 1 clear enable
-0x40000418 C   FIELD 08w02 CC2S (rw): Capture/Compare 2 selection
-0x40000418 C   FIELD 08w02 CC2S: Capture/compare 2 selection
-0x40000418 C   FIELD 10w01 OC2FE: Output compare 2 fast enable
-0x40000418 C   FIELD 10w02 IC2PSC: Input capture 2 prescaler
-0x40000418 C   FIELD 11w01 OC2PE (rw): Output compare 2 preload enable
-0x40000418 C   FIELD 12w03 OC2M (rw): Output compare 2 mode
-0x40000418 C   FIELD 12w04 IC2F: Input capture 2 filter
-0x40000418 C   FIELD 15w01 OC2CE (rw): Output compare 2 clear enable
-0x40000418 C   FIELD 16w01 OC1M_3: Output compare 1 mode, bit 3
-0x40000418 C   FIELD 24w01 OC2M_3: Output compare 2 mode, bit 3
-0x4000041C B  REGISTER CCMR2_Input (rw): capture/compare mode register 2 (input mode)
-0x4000041C B  REGISTER CCMR2_Output (rw): capture/compare mode register 2 (output mode)
-0x4000041C C   FIELD 00w02 CC3S (=TIM3.CCMR1_Output.CC%sS): Capture/Compare 3 selection
-0x4000041C C   FIELD 00w02 CC3S (rw): Capture/Compare 3 selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC3S bits are writable only when the channel is OFF (CC3E = 0 in TIMx_CCER).
-0x4000041C C   FIELD 02w01 OC3FE (=TIM3.CCMR1_Output.OC%sFE): Output compare 3 fast enable
-0x4000041C C   FIELD 02w02 IC3PSC (=TIM3.CCMR1_Input.IC%sPSC): Input capture 3 prescaler
-0x4000041C C   FIELD 03w01 OC3PE (=TIM3.CCMR1_Output.OC%sPE): Output compare 3 preload enable
-0x4000041C C   FIELD 04w03 OC3M (=TIM3.CCMR1_Output.OC%sM): Output compare 3 mode
-0x4000041C C   FIELD 04w04 IC3F (=TIM3.CCMR1_Input.IC%sF): Input capture 3 filter
-0x4000041C C   FIELD 07w01 OC3CE (=TIM3.CCMR1_Output.OC%sCE): Output compare 3 clear enable
-0x4000041C C   FIELD 08w02 CC4S (=TIM3.CCMR1_Output.CC%sS): Capture/Compare 4 selection
-0x4000041C C   FIELD 08w02 CC4S (rw): Capture/Compare 4 selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC4S bits are writable only when the channel is OFF (CC4E = 0 in TIMx_CCER).
-0x4000041C C   FIELD 10w01 OC4FE (=TIM3.CCMR1_Output.OC%sFE): Output compare 4 fast enable
-0x4000041C C   FIELD 10w02 IC4PSC (=TIM3.CCMR1_Input.IC%sPSC): Input capture 4 prescaler
-0x4000041C C   FIELD 11w01 OC4PE (=TIM3.CCMR1_Output.OC%sPE): Output compare 4 preload enable
-0x4000041C C   FIELD 12w03 OC4M (=TIM3.CCMR1_Output.OC%sM): Output compare 4 mode
-0x4000041C C   FIELD 12w04 IC4F (=TIM3.CCMR1_Input.IC%sF): Input capture 4 filter
-0x4000041C C   FIELD 15w01 OC4CE (=TIM3.CCMR1_Output.OC%sCE): Output compare 4 clear enable
-0x4000041C C   FIELD 16w01 OC3M_3 (=TIM3.CCMR1_Output.OC%sM_3): Output compare 3 mode, bit 3
-0x4000041C C   FIELD 24w01 OC4M_3 (=TIM3.CCMR1_Output.OC%sM_3): Output compare 4 mode, bit 3
+0x40000414 C   FIELD 00w01 UG (=TIM1.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40000414 C   FIELD 01w01 CC1G (=TIM1.EGR.CC%sG) (wo): Capture/compare 1 generation
+0x40000414 C   FIELD 02w01 CC2G (=TIM1.EGR.CC%sG) (wo): Capture/compare 2 generation
+0x40000414 C   FIELD 03w01 CC3G (=TIM1.EGR.CC%sG) (wo): Capture/compare 3 generation
+0x40000414 C   FIELD 04w01 CC4G (=TIM1.EGR.CC%sG) (wo): Capture/compare 4 generation
+0x40000414 C   FIELD 06w01 TG (=TIM1.EGR.TG) (wo): Trigger generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
+0x40000418 B  REGISTER CCMR1_Input (=TIM1.CCMR1_Input): capture/compare mode register 1 (input mode)
+0x40000418 B  REGISTER CCMR1_Output (=TIM1.CCMR1_Output): capture/compare mode register 1 (output mode)
+0x4000041C B  REGISTER CCMR2_Input (=TIM1.CCMR2_Input): capture/compare mode register 2 (input mode)
+0x4000041C B  REGISTER CCMR2_Output (=TIM1.CCMR2_Output): capture/compare mode register 2 (output mode)
 0x40000420 B  REGISTER CCER (rw): capture/compare enable register
-0x40000420 C   FIELD 00w01 CC1E (rw): Capture/Compare 1 output enable
-0x40000420 C   FIELD 01w01 CC1P (rw): Capture/Compare 1 output Polarity
+0x40000420 C   FIELD 00w01 CC1E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 1 output enable
+0x40000420 C   FIELD 01w01 CC1P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 1 output Polarity
 0x40000420 C   FIELD 03w01 CC1NP (rw): Capture/Compare 1 output Polarity
-0x40000420 C   FIELD 04w01 CC2E (rw): Capture/Compare 2 output enable
-0x40000420 C   FIELD 05w01 CC2P (rw): Capture/Compare 2 output Polarity
+0x40000420 C   FIELD 04w01 CC2E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 2 output enable
+0x40000420 C   FIELD 05w01 CC2P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 2 output Polarity
 0x40000420 C   FIELD 07w01 CC2NP (rw): Capture/Compare 2 output Polarity
-0x40000420 C   FIELD 08w01 CC3E (rw): Capture/Compare 3 output enable
-0x40000420 C   FIELD 09w01 CC3P (rw): Capture/Compare 3 output Polarity
+0x40000420 C   FIELD 08w01 CC3E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 3 output enable
+0x40000420 C   FIELD 09w01 CC3P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 3 output Polarity
 0x40000420 C   FIELD 11w01 CC3NP (rw): Capture/Compare 3 output Polarity
-0x40000420 C   FIELD 12w01 CC4E (rw): Capture/Compare 4 output enable
-0x40000420 C   FIELD 13w01 CC4P (rw): Capture/Compare 4 output Polarity
+0x40000420 C   FIELD 12w01 CC4E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 4 output enable
+0x40000420 C   FIELD 13w01 CC4P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 4 output Polarity
 0x40000420 C   FIELD 15w01 CC4NP (rw): Capture/Compare 4 output Polarity
-0x40000424 B  REGISTER CNT (rw): counter
-0x40000424 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40000424 C   FIELD 00w16 CNT (rw): Counter value
-0x40000424 C   FIELD 00w16 CNT (rw): counter value
-0x40000424 C   FIELD 31w01 UIFCPY (ro): UIF copy This bit is a read-only copy of the UIF bit of the TIMx_ISR register. If the UIFREMAP bit in the TIMxCR1 is reset, bit 31 is reserved and read at 0
-0x40000428 B  REGISTER PSC (rw): prescaler
-0x40000428 C   FIELD 00w16 PSC: Prescaler value
-0x4000042C B  REGISTER ARR (rw): auto-reload register
-0x4000042C C   FIELD 00w16 ARR (rw): High auto-reload value (TIM2) nullLow Auto-reload value ARR is the value to be loaded in the actual auto-reload register. Refer to the for more details about ARR update and behavior. The counter is blocked while the auto-reload value is null.
-0x40000434 B  REGISTER CCR1 (rw): capture/compare register
-0x40000434 C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x40000438 B  REGISTER CCR2 (rw): capture/compare register
-0x40000438 C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x4000043C B  REGISTER CCR3 (rw): capture/compare register
-0x4000043C C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x40000440 B  REGISTER CCR4 (rw): capture/compare register
-0x40000440 C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x40000448 B  REGISTER DCR (rw): DMA control register
-0x40000448 C   FIELD 00w05 DBA (rw): DMA base address This 5-bit vector defines the base-address for DMA transfers (when read/write access are done through the TIMx_DMAR address). DBA is defined as an offset starting from the address of the TIMx_CR1 register. Example: ... Example: Let us consider the following transfer: DBL = 7 transfers & DBA = TIMx_CR1. In this case the transfer is done to/from 7 registers starting from the TIMx_CR1 address.
-0x40000448 C   FIELD 08w05 DBL (rw): DMA burst length This 5-bit vector defines the number of DMA transfers (the timer recognizes a burst transfer when a read or a write access is done to the TIMx_DMAR address). ...
+0x40000424 B  REGISTER CNT (=TIM1.CNT): counter
+0x40000424 B  REGISTER CNT16 (=TIM1.CNT16): 16-bit counter register
+0x40000428 B  REGISTER PSC (=TIM1.PSC): prescaler
+0x4000042C B  REGISTER ARR (=TIM1.ARR): auto-reload register
+0x40000434 B  REGISTER CCR1 (=TIM1.CCR%s): capture/compare register
+0x40000438 B  REGISTER CCR2 (=TIM1.CCR%s): capture/compare register
+0x4000043C B  REGISTER CCR3 (=TIM1.CCR%s): capture/compare register
+0x40000440 B  REGISTER CCR4 (=TIM1.CCR%s): capture/compare register
+0x40000448 B  REGISTER DCR (=TIM1.DCR): DMA control register
 0x4000044C B  REGISTER DMAR (rw): DMA address for full transfer
 0x4000044C C   FIELD 00w16 DMAB: DMA register for burst accesses
 0x40000460 B  REGISTER AF1 (rw): TIM alternate function option register 1
 0x40000460 C   FIELD 14w04 ETRSEL (rw): ETR source selection These bits select the ETR input source. Others: Reserved
 0x40000468 B  REGISTER TISEL (rw): TIM alternate function option register 1
-0x40000468 C   FIELD 00w04 TI1SEL (rw): TI1[0] to TI1[15] input selection These bits select the TI1[0] to TI1[15] input source. Others: Reserved
-0x40000468 C   FIELD 08w04 TI2SEL (rw): TI2[0] to TI2[15] input selection These bits select the TI2[0] to TI2[15] input source. Others: Reserved
+0x40000468 C   FIELD 00w04 TI1SEL (=TIM1.TISEL.TI1SEL) (rw): TI1[0] to TI1[15] input selection These bits select the TI1[0] to TI1[15] input source. Others: Reserved
+0x40000468 C   FIELD 08w04 TI2SEL (=TIM1.TISEL.TI2SEL) (rw): TI2[0] to TI2[15] input selection These bits select the TI2[0] to TI2[15] input source. Others: Reserved
 0x40000468 C   FIELD 16w04 TI3SEL (rw): TI3[0] to TI3[15] input selection
 0x40000800 A PERIPHERAL TIM4
-0x40000800 B  REGISTER CR1 (rw): control register 1
-0x40000800 C   FIELD 00w01 CEN (rw): Counter enable Note: External clock, gated mode and encoder mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
-0x40000800 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
-0x40000800 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
-0x40000800 C   FIELD 03w01 OPM (rw): One-pulse mode
-0x40000800 C   FIELD 04w01 DIR (rw): Direction Note: This bit is read only when the timer is configured in Center-aligned mode or Encoder mode.
-0x40000800 C   FIELD 05w02 CMS (rw): Center-aligned mode selection Note: It is not allowed to switch from edge-aligned mode to center-aligned mode as long as the counter is enabled (CEN=1)
-0x40000800 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40000800 C   FIELD 08w02 CKD (rw): Clock division This bit-field indicates the division ratio between the timer clock (CK_INT) frequency and sampling clock used by the digital filters (ETR, TIx),
-0x40000800 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40000800 B  REGISTER CR1 (=TIM1.CR1): control register 1
 0x40000804 B  REGISTER CR2 (rw): control register 2
-0x40000804 C   FIELD 03w01 CCDS (rw): Capture/compare DMA selection
-0x40000804 C   FIELD 04w03 MMS (rw): Master mode selection These bits permit to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows: When the Counter Enable signal is controlled by the trigger input, there is a delay on TRGO, except if the master/slave mode is selected (see the MSM bit description in TIMx_SMCR register). Note: The clock of the slave timer or ADC must be enabled prior to receive events from the master timer, and must not be changed on-the-fly while triggers are received from the master timer.
-0x40000804 C   FIELD 07w01 TI1S (rw): TI1 selection
+0x40000804 C   FIELD 03w01 CCDS (=TIM1.CR2.CCDS) (rw): Capture/compare DMA selection
+0x40000804 C   FIELD 04w03 MMS (=TIM1.CR2.MMS) (rw): Master mode selection These bits permit to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows: When the Counter Enable signal is controlled by the trigger input, there is a delay on TRGO, except if the master/slave mode is selected (see the MSM bit description in TIMx_SMCR register). Note: The clock of the slave timer or ADC must be enabled prior to receive events from the master timer, and must not be changed on-the-fly while triggers are received from the master timer.
+0x40000804 C   FIELD 07w01 TI1S (=TIM1.CR2.TI1S) (rw): TI1 selection
 0x40000808 B  REGISTER SMCR (rw): slave mode control register
-0x40000808 C   FIELD 00w03 SMS (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
-0x40000808 C   FIELD 03w01 OCCS (rw): OCREF clear selection This bit is used to select the OCREF clear source
-0x40000808 C   FIELD 04w03 TS (rw): Trigger selection This bit-field selects the trigger input to be used to synchronize the counter. Others: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
-0x40000808 C   FIELD 07w01 MSM (rw): Master/Slave mode
-0x40000808 C   FIELD 08w04 ETF (rw): External trigger filter This bit-field then defines the frequency used to sample ETRP signal and the length of the digital filter applied to ETRP. The digital filter is made of an event counter in which N consecutive events are needed to validate a transition on the output:
-0x40000808 C   FIELD 12w02 ETPS (rw): External trigger prescaler External trigger signal ETRP frequency must be at most 1/4 of CK_INT frequency. A prescaler can be enabled to reduce ETRP frequency. It is useful when inputting fast external clocks.
-0x40000808 C   FIELD 14w01 ECE (rw): External clock enable This bit enables External clock mode 2. Note: Setting the ECE bit has the same effect as selecting external clock mode 1 with TRGI connected to ETRF (SMS=111 and TS=00111). It is possible to simultaneously use external clock mode 2 with the following slave modes: reset mode, gated mode and trigger mode. Nevertheless, TRGI must not be connected to ETRF in this case (TS bits must not be 00111). If external clock mode 1 and external clock mode 2 are enabled at the same time, the external clock input is ETRF.
-0x40000808 C   FIELD 15w01 ETP (rw): External trigger polarity This bit selects whether ETR or ETR is used for trigger operations
-0x40000808 C   FIELD 16w01 SMS_3 (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
+0x40000808 C   FIELD 00w03 SMS (=TIM1.SMCR.SMS) (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
+0x40000808 C   FIELD 03w01 OCCS (=TIM1.SMCR.OCCS) (rw): OCREF clear selection This bit is used to select the OCREF clear source
+0x40000808 C   FIELD 04w03 TS (=TIM1.SMCR.TS) (rw): Trigger selection This bit-field selects the trigger input to be used to synchronize the counter. Others: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
+0x40000808 C   FIELD 07w01 MSM (=TIM1.SMCR.MSM) (rw): Master/Slave mode
+0x40000808 C   FIELD 08w04 ETF (=TIM1.SMCR.ETF) (rw): External trigger filter This bit-field then defines the frequency used to sample ETRP signal and the length of the digital filter applied to ETRP. The digital filter is made of an event counter in which N consecutive events are needed to validate a transition on the output:
+0x40000808 C   FIELD 12w02 ETPS (=TIM1.SMCR.ETPS) (rw): External trigger prescaler External trigger signal ETRP frequency must be at most 1/4 of CK_INT frequency. A prescaler can be enabled to reduce ETRP frequency. It is useful when inputting fast external clocks.
+0x40000808 C   FIELD 14w01 ECE (=TIM1.SMCR.ECE) (rw): External clock enable This bit enables External clock mode 2. Note: Setting the ECE bit has the same effect as selecting external clock mode 1 with TRGI connected to ETRF (SMS=111 and TS=00111). It is possible to simultaneously use external clock mode 2 with the following slave modes: reset mode, gated mode and trigger mode. Nevertheless, TRGI must not be connected to ETRF in this case (TS bits must not be 00111). If external clock mode 1 and external clock mode 2 are enabled at the same time, the external clock input is ETRF.
+0x40000808 C   FIELD 15w01 ETP (=TIM1.SMCR.ETP) (rw): External trigger polarity This bit selects whether ETR or ETR is used for trigger operations
+0x40000808 C   FIELD 16w01 SMS_3 (=TIM1.SMCR.SMS_3) (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. reinitializes the counter, generates an update of the registers and starts the counter. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS=00100). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
 0x40000808 C   FIELD 20w02 TS2 (rw): Trigger selection This bit-field selects the trigger input to be used to synchronize the counter. Others: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
 0x4000080C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4000080C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4000080C C   FIELD 01w01 CC1IE (rw): Capture/Compare 1 interrupt enable
-0x4000080C C   FIELD 02w01 CC2IE (rw): Capture/Compare 2 interrupt enable
-0x4000080C C   FIELD 03w01 CC3IE (rw): Capture/Compare 3 interrupt enable
-0x4000080C C   FIELD 04w01 CC4IE (rw): Capture/Compare 4 interrupt enable
-0x4000080C C   FIELD 06w01 TIE (rw): Trigger interrupt enable
-0x4000080C C   FIELD 08w01 UDE (rw): Update DMA request enable
-0x4000080C C   FIELD 09w01 CC1DE (rw): Capture/Compare 1 DMA request enable
-0x4000080C C   FIELD 10w01 CC2DE (rw): Capture/Compare 2 DMA request enable
-0x4000080C C   FIELD 11w01 CC3DE (rw): Capture/Compare 3 DMA request enable
-0x4000080C C   FIELD 12w01 CC4DE (rw): Capture/Compare 4 DMA request enable
-0x4000080C C   FIELD 14w01 TDE (rw): Trigger DMA request enable
+0x4000080C C   FIELD 00w01 UIE (=TIM1.DIER.UIE) (rw): Update interrupt enable
+0x4000080C C   FIELD 01w01 CC1IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 1 interrupt enable
+0x4000080C C   FIELD 02w01 CC2IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 2 interrupt enable
+0x4000080C C   FIELD 03w01 CC3IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 3 interrupt enable
+0x4000080C C   FIELD 04w01 CC4IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 4 interrupt enable
+0x4000080C C   FIELD 06w01 TIE (=TIM1.DIER.TIE) (rw): Trigger interrupt enable
+0x4000080C C   FIELD 08w01 UDE (=TIM1.DIER.UDE) (rw): Update DMA request enable
+0x4000080C C   FIELD 09w01 CC1DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 1 DMA request enable
+0x4000080C C   FIELD 10w01 CC2DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 2 DMA request enable
+0x4000080C C   FIELD 11w01 CC3DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 3 DMA request enable
+0x4000080C C   FIELD 12w01 CC4DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 4 DMA request enable
+0x4000080C C   FIELD 14w01 TDE (=TIM1.DIER.TDE) (rw): Trigger DMA request enable
 0x40000810 B  REGISTER SR (rw): status register
-0x40000810 C   FIELD 00w01 UIF (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow or underflow and if UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by a trigger event (refer to the synchro control register description), if URS=0 and UDIS=0 in the TIMx_CR1 register.
-0x40000810 C   FIELD 01w01 CC1IF (rw): Capture/compare 1 interrupt flag
-0x40000810 C   FIELD 02w01 CC2IF (rw): Capture/compare 2 interrupt flag
-0x40000810 C   FIELD 03w01 CC3IF (rw): Capture/compare 3 interrupt flag
-0x40000810 C   FIELD 04w01 CC4IF (rw): Capture/compare 4 interrupt flag
-0x40000810 C   FIELD 06w01 TIF (rw): Trigger interrupt flag This flag is set by hardware on the TRG trigger event (active edge detected on TRGI input when the slave mode controller is enabled in all modes but gated mode. It is set when the counter starts or stops when gated mode is selected. It is cleared by software.
-0x40000810 C   FIELD 09w01 CC1OF (rw): Capture/Compare 1 overcapture flag
-0x40000810 C   FIELD 10w01 CC2OF (rw): Capture/Compare 2 overcapture flag
-0x40000810 C   FIELD 11w01 CC3OF (rw): Capture/Compare 3 overcapture flag
-0x40000810 C   FIELD 12w01 CC4OF (rw): Capture/Compare 4 overcapture flag
+0x40000810 C   FIELD 00w01 UIF (=TIM1.SR.UIF) (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow or underflow and if UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by a trigger event (refer to the synchro control register description), if URS=0 and UDIS=0 in the TIMx_CR1 register.
+0x40000810 C   FIELD 01w01 CC1IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 1 interrupt flag
+0x40000810 C   FIELD 02w01 CC2IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 2 interrupt flag
+0x40000810 C   FIELD 03w01 CC3IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 3 interrupt flag
+0x40000810 C   FIELD 04w01 CC4IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 4 interrupt flag
+0x40000810 C   FIELD 06w01 TIF (=TIM1.SR.TIF) (rw): Trigger interrupt flag This flag is set by hardware on the TRG trigger event (active edge detected on TRGI input when the slave mode controller is enabled in all modes but gated mode. It is set when the counter starts or stops when gated mode is selected. It is cleared by software.
+0x40000810 C   FIELD 09w01 CC1OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 1 overcapture flag
+0x40000810 C   FIELD 10w01 CC2OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 2 overcapture flag
+0x40000810 C   FIELD 11w01 CC3OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 3 overcapture flag
+0x40000810 C   FIELD 12w01 CC4OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 4 overcapture flag
 0x40000814 B  REGISTER EGR (wo): event generation register
-0x40000814 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40000814 C   FIELD 01w01 CC1G (wo): Capture/compare 1 generation
-0x40000814 C   FIELD 02w01 CC2G (wo): Capture/compare 2 generation
-0x40000814 C   FIELD 03w01 CC3G (wo): Capture/compare 3 generation
-0x40000814 C   FIELD 04w01 CC4G (wo): Capture/compare 4 generation
-0x40000814 C   FIELD 06w01 TG (wo): Trigger generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
-0x40000818 B  REGISTER CCMR1_Input (rw): capture/compare mode register 1 (input mode)
-0x40000818 B  REGISTER CCMR1_Output (rw): capture/compare mode register 1 (output mode)
-0x40000818 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 selection
-0x40000818 C   FIELD 00w02 CC1S: Capture/Compare 1 selection
-0x40000818 C   FIELD 02w01 OC1FE: Output compare 1 fast enable
-0x40000818 C   FIELD 02w02 IC1PSC: Input capture 1 prescaler
-0x40000818 C   FIELD 03w01 OC1PE (rw): Output compare 1 preload enable
-0x40000818 C   FIELD 04w03 OC1M (rw): Output compare 1 mode
-0x40000818 C   FIELD 04w04 IC1F: Input capture 1 filter
-0x40000818 C   FIELD 07w01 OC1CE (rw): Output compare 1 clear enable
-0x40000818 C   FIELD 08w02 CC2S (rw): Capture/Compare 2 selection
-0x40000818 C   FIELD 08w02 CC2S: Capture/compare 2 selection
-0x40000818 C   FIELD 10w01 OC2FE: Output compare 2 fast enable
-0x40000818 C   FIELD 10w02 IC2PSC: Input capture 2 prescaler
-0x40000818 C   FIELD 11w01 OC2PE (rw): Output compare 2 preload enable
-0x40000818 C   FIELD 12w03 OC2M (rw): Output compare 2 mode
-0x40000818 C   FIELD 12w04 IC2F: Input capture 2 filter
-0x40000818 C   FIELD 15w01 OC2CE (rw): Output compare 2 clear enable
-0x40000818 C   FIELD 16w01 OC1M_3: Output compare 1 mode, bit 3
-0x40000818 C   FIELD 24w01 OC2M_3: Output compare 2 mode, bit 3
-0x4000081C B  REGISTER CCMR2_Input (rw): capture/compare mode register 2 (input mode)
-0x4000081C B  REGISTER CCMR2_Output (rw): capture/compare mode register 2 (output mode)
-0x4000081C C   FIELD 00w02 CC3S (=TIM3.CCMR1_Output.CC%sS): Capture/Compare 3 selection
-0x4000081C C   FIELD 00w02 CC3S (rw): Capture/Compare 3 selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC3S bits are writable only when the channel is OFF (CC3E = 0 in TIMx_CCER).
-0x4000081C C   FIELD 02w01 OC3FE (=TIM3.CCMR1_Output.OC%sFE): Output compare 3 fast enable
-0x4000081C C   FIELD 02w02 IC3PSC (=TIM3.CCMR1_Input.IC%sPSC): Input capture 3 prescaler
-0x4000081C C   FIELD 03w01 OC3PE (=TIM3.CCMR1_Output.OC%sPE): Output compare 3 preload enable
-0x4000081C C   FIELD 04w03 OC3M (=TIM3.CCMR1_Output.OC%sM): Output compare 3 mode
-0x4000081C C   FIELD 04w04 IC3F (=TIM3.CCMR1_Input.IC%sF): Input capture 3 filter
-0x4000081C C   FIELD 07w01 OC3CE (=TIM3.CCMR1_Output.OC%sCE): Output compare 3 clear enable
-0x4000081C C   FIELD 08w02 CC4S (=TIM3.CCMR1_Output.CC%sS): Capture/Compare 4 selection
-0x4000081C C   FIELD 08w02 CC4S (rw): Capture/Compare 4 selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC4S bits are writable only when the channel is OFF (CC4E = 0 in TIMx_CCER).
-0x4000081C C   FIELD 10w01 OC4FE (=TIM3.CCMR1_Output.OC%sFE): Output compare 4 fast enable
-0x4000081C C   FIELD 10w02 IC4PSC (=TIM3.CCMR1_Input.IC%sPSC): Input capture 4 prescaler
-0x4000081C C   FIELD 11w01 OC4PE (=TIM3.CCMR1_Output.OC%sPE): Output compare 4 preload enable
-0x4000081C C   FIELD 12w03 OC4M (=TIM3.CCMR1_Output.OC%sM): Output compare 4 mode
-0x4000081C C   FIELD 12w04 IC4F (=TIM3.CCMR1_Input.IC%sF): Input capture 4 filter
-0x4000081C C   FIELD 15w01 OC4CE (=TIM3.CCMR1_Output.OC%sCE): Output compare 4 clear enable
-0x4000081C C   FIELD 16w01 OC3M_3 (=TIM3.CCMR1_Output.OC%sM_3): Output compare 3 mode, bit 3
-0x4000081C C   FIELD 24w01 OC4M_3 (=TIM3.CCMR1_Output.OC%sM_3): Output compare 4 mode, bit 3
+0x40000814 C   FIELD 00w01 UG (=TIM1.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40000814 C   FIELD 01w01 CC1G (=TIM1.EGR.CC%sG) (wo): Capture/compare 1 generation
+0x40000814 C   FIELD 02w01 CC2G (=TIM1.EGR.CC%sG) (wo): Capture/compare 2 generation
+0x40000814 C   FIELD 03w01 CC3G (=TIM1.EGR.CC%sG) (wo): Capture/compare 3 generation
+0x40000814 C   FIELD 04w01 CC4G (=TIM1.EGR.CC%sG) (wo): Capture/compare 4 generation
+0x40000814 C   FIELD 06w01 TG (=TIM1.EGR.TG) (wo): Trigger generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
+0x40000818 B  REGISTER CCMR1_Input (=TIM1.CCMR1_Input): capture/compare mode register 1 (input mode)
+0x40000818 B  REGISTER CCMR1_Output (=TIM1.CCMR1_Output): capture/compare mode register 1 (output mode)
+0x4000081C B  REGISTER CCMR2_Input (=TIM1.CCMR2_Input): capture/compare mode register 2 (input mode)
+0x4000081C B  REGISTER CCMR2_Output (=TIM1.CCMR2_Output): capture/compare mode register 2 (output mode)
 0x40000820 B  REGISTER CCER (rw): capture/compare enable register
-0x40000820 C   FIELD 00w01 CC1E (rw): Capture/Compare 1 output enable
-0x40000820 C   FIELD 01w01 CC1P (rw): Capture/Compare 1 output Polarity
+0x40000820 C   FIELD 00w01 CC1E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 1 output enable
+0x40000820 C   FIELD 01w01 CC1P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 1 output Polarity
 0x40000820 C   FIELD 03w01 CC1NP (rw): Capture/Compare 1 output Polarity
-0x40000820 C   FIELD 04w01 CC2E (rw): Capture/Compare 2 output enable
-0x40000820 C   FIELD 05w01 CC2P (rw): Capture/Compare 2 output Polarity
+0x40000820 C   FIELD 04w01 CC2E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 2 output enable
+0x40000820 C   FIELD 05w01 CC2P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 2 output Polarity
 0x40000820 C   FIELD 07w01 CC2NP (rw): Capture/Compare 2 output Polarity
-0x40000820 C   FIELD 08w01 CC3E (rw): Capture/Compare 3 output enable
-0x40000820 C   FIELD 09w01 CC3P (rw): Capture/Compare 3 output Polarity
+0x40000820 C   FIELD 08w01 CC3E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 3 output enable
+0x40000820 C   FIELD 09w01 CC3P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 3 output Polarity
 0x40000820 C   FIELD 11w01 CC3NP (rw): Capture/Compare 3 output Polarity
-0x40000820 C   FIELD 12w01 CC4E (rw): Capture/Compare 4 output enable
-0x40000820 C   FIELD 13w01 CC4P (rw): Capture/Compare 4 output Polarity
+0x40000820 C   FIELD 12w01 CC4E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 4 output enable
+0x40000820 C   FIELD 13w01 CC4P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 4 output Polarity
 0x40000820 C   FIELD 15w01 CC4NP (rw): Capture/Compare 4 output Polarity
-0x40000824 B  REGISTER CNT (rw): counter
-0x40000824 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40000824 C   FIELD 00w16 CNT (rw): Counter value
-0x40000824 C   FIELD 00w16 CNT (rw): counter value
-0x40000824 C   FIELD 31w01 UIFCPY (ro): UIF copy This bit is a read-only copy of the UIF bit of the TIMx_ISR register. If the UIFREMAP bit in the TIMxCR1 is reset, bit 31 is reserved and read at 0
-0x40000828 B  REGISTER PSC (rw): prescaler
-0x40000828 C   FIELD 00w16 PSC: Prescaler value
-0x4000082C B  REGISTER ARR (rw): auto-reload register
-0x4000082C C   FIELD 00w16 ARR (rw): High auto-reload value (TIM2) nullLow Auto-reload value ARR is the value to be loaded in the actual auto-reload register. Refer to the for more details about ARR update and behavior. The counter is blocked while the auto-reload value is null.
-0x40000834 B  REGISTER CCR1 (rw): capture/compare register
-0x40000834 C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x40000838 B  REGISTER CCR2 (rw): capture/compare register
-0x40000838 C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x4000083C B  REGISTER CCR3 (rw): capture/compare register
-0x4000083C C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x40000840 B  REGISTER CCR4 (rw): capture/compare register
-0x40000840 C   FIELD 00w16 CCR (rw): Capture/Compare value
-0x40000848 B  REGISTER DCR (rw): DMA control register
-0x40000848 C   FIELD 00w05 DBA (rw): DMA base address This 5-bit vector defines the base-address for DMA transfers (when read/write access are done through the TIMx_DMAR address). DBA is defined as an offset starting from the address of the TIMx_CR1 register. Example: ... Example: Let us consider the following transfer: DBL = 7 transfers & DBA = TIMx_CR1. In this case the transfer is done to/from 7 registers starting from the TIMx_CR1 address.
-0x40000848 C   FIELD 08w05 DBL (rw): DMA burst length This 5-bit vector defines the number of DMA transfers (the timer recognizes a burst transfer when a read or a write access is done to the TIMx_DMAR address). ...
+0x40000824 B  REGISTER CNT (=TIM1.CNT): counter
+0x40000824 B  REGISTER CNT16 (=TIM1.CNT16): 16-bit counter register
+0x40000828 B  REGISTER PSC (=TIM1.PSC): prescaler
+0x4000082C B  REGISTER ARR (=TIM1.ARR): auto-reload register
+0x40000834 B  REGISTER CCR1 (=TIM1.CCR%s): capture/compare register
+0x40000838 B  REGISTER CCR2 (=TIM1.CCR%s): capture/compare register
+0x4000083C B  REGISTER CCR3 (=TIM1.CCR%s): capture/compare register
+0x40000840 B  REGISTER CCR4 (=TIM1.CCR%s): capture/compare register
+0x40000848 B  REGISTER DCR (=TIM1.DCR): DMA control register
 0x4000084C B  REGISTER DMAR (rw): DMA address for full transfer
 0x4000084C C   FIELD 00w16 DMAB: DMA register for burst accesses
 0x40000860 B  REGISTER AF1 (rw): TIM alternate function option register 1
 0x40000860 C   FIELD 14w04 ETRSEL (rw): ETR source selection These bits select the ETR input source. Others: Reserved
 0x40000868 B  REGISTER TISEL (rw): TIM alternate function option register 1
-0x40000868 C   FIELD 00w04 TI1SEL (rw): TI1[0] to TI1[15] input selection These bits select the TI1[0] to TI1[15] input source. Others: Reserved
-0x40000868 C   FIELD 08w04 TI2SEL (rw): TI2[0] to TI2[15] input selection These bits select the TI2[0] to TI2[15] input source. Others: Reserved
+0x40000868 C   FIELD 00w04 TI1SEL (=TIM1.TISEL.TI1SEL) (rw): TI1[0] to TI1[15] input selection These bits select the TI1[0] to TI1[15] input source. Others: Reserved
+0x40000868 C   FIELD 08w04 TI2SEL (=TIM1.TISEL.TI2SEL) (rw): TI2[0] to TI2[15] input selection These bits select the TI2[0] to TI2[15] input source. Others: Reserved
 0x40000868 C   FIELD 16w04 TI3SEL (rw): TI3[0] to TI3[15] input selection
 0x40001000 A PERIPHERAL TIM6
 0x40001000 B  REGISTER CR1 (rw): control register 1
-0x40001000 C   FIELD 00w01 CEN (rw): Counter enable Note: Gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
-0x40001000 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
-0x40001000 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
-0x40001000 C   FIELD 03w01 OPM (rw): One-pulse mode
-0x40001000 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40001000 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40001000 C   FIELD 00w01 CEN (=TIM1.CR1.CEN) (rw): Counter enable Note: Gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
+0x40001000 C   FIELD 01w01 UDIS (=TIM1.CR1.UDIS) (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
+0x40001000 C   FIELD 02w01 URS (=TIM1.CR1.URS) (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
+0x40001000 C   FIELD 03w01 OPM (=TIM1.CR1.OPM) (rw): One-pulse mode
+0x40001000 C   FIELD 07w01 ARPE (=TIM1.CR1.ARPE) (rw): Auto-reload preload enable
+0x40001000 C   FIELD 11w01 UIFREMAP (=TIM1.CR1.UIFREMAP) (rw): UIF status bit remapping
 0x40001004 B  REGISTER CR2 (rw): control register 2
 0x40001004 C   FIELD 04w03 MMS (rw): Master mode selection These bits are used to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows: When the Counter Enable signal is controlled by the trigger input, there is a delay on TRGO, except if the master/slave mode is selected (see the MSM bit description in the TIMx_SMCR register). Note: The clock of the slave timer or ADC must be enabled prior to receive events from the master timer, and must not be changed on-the-fly while triggers are received from the master timer.
 0x4000100C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4000100C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4000100C C   FIELD 08w01 UDE (rw): Update DMA request enable
+0x4000100C C   FIELD 00w01 UIE (=TIM1.DIER.UIE) (rw): Update interrupt enable
+0x4000100C C   FIELD 08w01 UDE (=TIM1.DIER.UDE) (rw): Update DMA request enable
 0x40001010 B  REGISTER SR (rw): status register
-0x40001010 C   FIELD 00w01 UIF (rw): Update interrupt flag
+0x40001010 C   FIELD 00w01 UIF (=TIM1.SR.UIF) (rw): Update interrupt flag
 0x40001014 B  REGISTER EGR (wo): event generation register
-0x40001014 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40001024 B  REGISTER CNT (rw): counter
-0x40001024 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40001024 C   FIELD 00w16 CNT (rw): Counter value
-0x40001024 C   FIELD 00w16 CNT (rw): counter value
-0x40001024 C   FIELD 31w01 UIFCPY (ro): UIF Copy This bit is a read-only copy of the UIF bit of the TIMx_ISR register. If the UIFREMAP bit in TIMx_CR1 is reset, bit 31 is reserved and read as 0.
-0x40001028 B  REGISTER PSC (rw): prescaler
-0x40001028 C   FIELD 00w16 PSC: Prescaler value
-0x4000102C B  REGISTER ARR (rw): auto-reload register
-0x4000102C C   FIELD 00w16 ARR: Prescaler value
+0x40001014 C   FIELD 00w01 UG (=TIM1.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40001024 B  REGISTER CNT (=TIM1.CNT): counter
+0x40001024 B  REGISTER CNT16 (=TIM1.CNT16): 16-bit counter register
+0x40001028 B  REGISTER PSC (=TIM1.PSC): prescaler
+0x4000102C B  REGISTER ARR (=TIM1.ARR): auto-reload register
 0x40001400 A PERIPHERAL TIM7
 0x40001400 B  REGISTER CR1 (rw): control register 1
-0x40001400 C   FIELD 00w01 CEN (rw): Counter enable Note: Gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
-0x40001400 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
-0x40001400 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
-0x40001400 C   FIELD 03w01 OPM (rw): One-pulse mode
-0x40001400 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40001400 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40001400 C   FIELD 00w01 CEN (=TIM1.CR1.CEN) (rw): Counter enable Note: Gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware. CEN is cleared automatically in one-pulse mode, when an update event occurs.
+0x40001400 C   FIELD 01w01 UDIS (=TIM1.CR1.UDIS) (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
+0x40001400 C   FIELD 02w01 URS (=TIM1.CR1.URS) (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
+0x40001400 C   FIELD 03w01 OPM (=TIM1.CR1.OPM) (rw): One-pulse mode
+0x40001400 C   FIELD 07w01 ARPE (=TIM1.CR1.ARPE) (rw): Auto-reload preload enable
+0x40001400 C   FIELD 11w01 UIFREMAP (=TIM1.CR1.UIFREMAP) (rw): UIF status bit remapping
 0x40001404 B  REGISTER CR2 (rw): control register 2
 0x40001404 C   FIELD 04w03 MMS (rw): Master mode selection These bits are used to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows: When the Counter Enable signal is controlled by the trigger input, there is a delay on TRGO, except if the master/slave mode is selected (see the MSM bit description in the TIMx_SMCR register). Note: The clock of the slave timer or ADC must be enabled prior to receive events from the master timer, and must not be changed on-the-fly while triggers are received from the master timer.
 0x4000140C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4000140C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4000140C C   FIELD 08w01 UDE (rw): Update DMA request enable
+0x4000140C C   FIELD 00w01 UIE (=TIM1.DIER.UIE) (rw): Update interrupt enable
+0x4000140C C   FIELD 08w01 UDE (=TIM1.DIER.UDE) (rw): Update DMA request enable
 0x40001410 B  REGISTER SR (rw): status register
-0x40001410 C   FIELD 00w01 UIF (rw): Update interrupt flag
+0x40001410 C   FIELD 00w01 UIF (=TIM1.SR.UIF) (rw): Update interrupt flag
 0x40001414 B  REGISTER EGR (wo): event generation register
-0x40001414 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40001424 B  REGISTER CNT (rw): counter
-0x40001424 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40001424 C   FIELD 00w16 CNT (rw): Counter value
-0x40001424 C   FIELD 00w16 CNT (rw): counter value
-0x40001424 C   FIELD 31w01 UIFCPY (ro): UIF Copy This bit is a read-only copy of the UIF bit of the TIMx_ISR register. If the UIFREMAP bit in TIMx_CR1 is reset, bit 31 is reserved and read as 0.
-0x40001428 B  REGISTER PSC (rw): prescaler
-0x40001428 C   FIELD 00w16 PSC: Prescaler value
-0x4000142C B  REGISTER ARR (rw): auto-reload register
-0x4000142C C   FIELD 00w16 ARR: Prescaler value
+0x40001414 C   FIELD 00w01 UG (=TIM1.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40001424 B  REGISTER CNT (=TIM1.CNT): counter
+0x40001424 B  REGISTER CNT16 (=TIM1.CNT16): 16-bit counter register
+0x40001428 B  REGISTER PSC (=TIM1.PSC): prescaler
+0x4000142C B  REGISTER ARR (=TIM1.ARR): auto-reload register
 0x40002000 A PERIPHERAL TIM14
-0x40002000 B  REGISTER CR1 (rw): control register 1
-0x40002000 C   FIELD 00w01 CEN (rw): Counter enable Note: External clock and gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware.
-0x40002000 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable update interrupt (UEV) event generation. Counter overflow Setting the UG bit. Buffered registers are then loaded with their preload values.
-0x40002000 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the update interrupt (UEV) sources. Counter overflow Setting the UG bit
-0x40002000 C   FIELD 03w01 OPM (rw): One-pulse mode
-0x40002000 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40002000 C   FIELD 08w02 CKD (rw): Clock division This bit-field indicates the division ratio between the timer clock (CK_INT) frequency and sampling clock used by the digital filters (TIx),
-0x40002000 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40002000 B  REGISTER CR1 (=TIM16.CR1): control register 1
 0x4000200C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4000200C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4000200C C   FIELD 01w01 CC1IE (rw): Capture/Compare 1 interrupt enable
+0x4000200C C   FIELD 00w01 UIE (=TIM16.DIER.UIE) (rw): Update interrupt enable
+0x4000200C C   FIELD 01w01 CC1IE (=TIM16.DIER.CC%sIE) (rw): Capture/Compare 1 interrupt enable
 0x40002010 B  REGISTER SR (rw): status register
-0x40002010 C   FIELD 00w01 UIF (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow and if UDIS='0' in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS='0' and UDIS='0' in the TIMx_CR1 register.
-0x40002010 C   FIELD 01w01 CC1IF (rw): Capture/compare 1 interrupt flag
-0x40002010 C   FIELD 09w01 CC1OF (rw): Capture/Compare 1 overcapture flag
+0x40002010 C   FIELD 00w01 UIF (=TIM16.SR.UIF) (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow and if UDIS='0' in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS='0' and UDIS='0' in the TIMx_CR1 register.
+0x40002010 C   FIELD 01w01 CC1IF (=TIM16.SR.CC%sIF) (rw): Capture/compare 1 interrupt flag
+0x40002010 C   FIELD 09w01 CC1OF (=TIM16.SR.CC%sOF) (rw): Capture/Compare 1 overcapture flag
 0x40002014 B  REGISTER EGR (wo): event generation register
-0x40002014 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40002014 C   FIELD 01w01 CC1G (wo): Capture/compare 1 generation
-0x40002018 B  REGISTER CCMR1_Input (rw): capture/compare mode register 1 (input mode)
-0x40002018 B  REGISTER CCMR1_Output (rw): capture/compare mode register 1 (output mode)
-0x40002018 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 selection
-0x40002018 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC1S bits are writable only when the channel is OFF (CC1E = 0 in TIMx_CCER).
-0x40002018 C   FIELD 02w01 OC1FE (rw): Output compare 1 fast enable
-0x40002018 C   FIELD 02w02 IC1PSC (rw): Input capture 1 prescaler
-0x40002018 C   FIELD 03w01 OC1PE (rw): Output compare 1 preload enable
-0x40002018 C   FIELD 04w03 OC1M (rw): Output compare 1 mode
-0x40002018 C   FIELD 04w04 IC1F (rw): Input capture 1 filter
-0x40002018 C   FIELD 16w01 OC1M_3 (rw): Output compare 1 mode, bit 3
+0x40002014 C   FIELD 00w01 UG (=TIM16.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40002014 C   FIELD 01w01 CC1G (=TIM16.EGR.CC%sG) (wo): Capture/compare 1 generation
+0x40002018 B  REGISTER CCMR1_Input (=TIM16.CCMR1_Input): capture/compare mode register 1 (input mode)
+0x40002018 B  REGISTER CCMR1_Output (=TIM16.CCMR1_Output): capture/compare mode register 1 (output mode)
 0x40002020 B  REGISTER CCER (rw): capture/compare enable register
-0x40002020 C   FIELD 00w01 CC1E (rw): Capture/Compare 1 output enable
-0x40002020 C   FIELD 01w01 CC1P (rw): Capture/Compare 1 output Polarity
+0x40002020 C   FIELD 00w01 CC1E (=TIM16.CCER.CC%sE) (rw): Capture/Compare 1 output enable
+0x40002020 C   FIELD 01w01 CC1P (=TIM16.CCER.CC%sP) (rw): Capture/Compare 1 output Polarity
 0x40002020 C   FIELD 03w01 CC1NP (rw): Capture/Compare 1 output Polarity
-0x40002024 B  REGISTER CNT (rw): counter
-0x40002024 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40002024 C   FIELD 00w16 CNT (rw): counter value
-0x40002024 C   FIELD 00w16 CNT (rw): low counter value
-0x40002024 C   FIELD 31w01 UIFCPY (ro): UIF Copy
-0x40002028 B  REGISTER PSC (rw): prescaler
-0x40002028 C   FIELD 00w16 PSC: Prescaler value
-0x4000202C B  REGISTER ARR (rw): auto-reload register
-0x4000202C C   FIELD 00w16 ARR: Low Auto-reload value
-0x40002034 B  REGISTER CCR1 (rw): capture/compare register
-0x40002034 C   FIELD 00w16 CCR: Capture/Compare value
+0x40002024 B  REGISTER CNT (=TIM16.CNT): counter
+0x40002024 B  REGISTER CNT16 (=TIM16.CNT16): 16-bit counter register
+0x40002028 B  REGISTER PSC (=TIM16.PSC): prescaler
+0x4000202C B  REGISTER ARR (=TIM16.ARR): auto-reload register
+0x40002034 B  REGISTER CCR1 (=TIM16.CCR%s): capture/compare register
 0x40002068 B  REGISTER TISEL (rw): TIM timer input selection register
 0x40002068 C   FIELD 00w04 TI1SEL (rw): selects TI1[0] to TI1[15] input Others: Reserved
 0x40002800 A PERIPHERAL RTC
@@ -2612,23 +2469,16 @@
 0x40013C24 B  REGISTER RDR (=USART1.RDR): Receive data register
 0x40013C28 B  REGISTER TDR (=USART1.TDR): Transmit data register
 0x40014000 A PERIPHERAL TIM15
-0x40014000 B  REGISTER CR1 (rw): control register 1
-0x40014000 C   FIELD 00w01 CEN (rw): Counter enable Note: External clock and gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware.
-0x40014000 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
-0x40014000 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
-0x40014000 C   FIELD 03w01 OPM (rw): One-pulse mode
-0x40014000 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40014000 C   FIELD 08w02 CKD (rw): Clock division This bitfield indicates the division ratio between the timer clock (CK_INT) frequency and the dead-time and sampling clock (tDTS) used by the dead-time generators and the digital filters (TIx)
-0x40014000 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40014000 B  REGISTER CR1 (=TIM16.CR1): control register 1
 0x40014004 B  REGISTER CR2 (rw): control register 2
-0x40014004 C   FIELD 00w01 CCPC (rw): Capture/compare preloaded control Note: This bit acts only on channels that have a complementary output.
-0x40014004 C   FIELD 02w01 CCUS (rw): Capture/compare control update selection Note: This bit acts only on channels that have a complementary output.
-0x40014004 C   FIELD 03w01 CCDS (rw): Capture/compare DMA selection
+0x40014004 C   FIELD 00w01 CCPC (=TIM16.CR2.CCPC) (rw): Capture/compare preloaded control Note: This bit acts only on channels that have a complementary output.
+0x40014004 C   FIELD 02w01 CCUS (=TIM16.CR2.CCUS) (rw): Capture/compare control update selection Note: This bit acts only on channels that have a complementary output.
+0x40014004 C   FIELD 03w01 CCDS (=TIM16.CR2.CCDS) (rw): Capture/compare DMA selection
 0x40014004 C   FIELD 04w03 MMS (rw): Master mode selection These bits allow to select the information to be sent in master mode to slave timers for synchronization (TRGO). The combination is as follows:
 0x40014004 C   FIELD 07w01 TI1S (rw): TI1 selection
-0x40014004 C   FIELD 08w01 OIS1 (rw): Output Idle state (OC1 output)
-0x40014004 C   FIELD 09w01 OIS1N (rw): Output Idle state (OC1N output)
-0x40014004 C   FIELD 10w01 OIS2 (rw): Output Idle state (OC2 output)
+0x40014004 C   FIELD 08w01 OIS1 (=TIM16.CR2.OIS%s) (rw): Output Idle state (OC1 output)
+0x40014004 C   FIELD 09w01 OIS1N (=TIM16.CR2.OIS%sN) (rw): Output Idle state (OC1N output)
+0x40014004 C   FIELD 10w01 OIS2 (=TIM16.CR2.OIS%s) (rw): Output Idle state (OC2 output)
 0x40014008 B  REGISTER SMCR (rw): slave mode control register
 0x40014008 C   FIELD 00w03 SMS (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. Other codes: reserved. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS='00100'). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
 0x40014008 C   FIELD 04w03 TS (rw): Trigger selection This bit field selects the trigger input to be used to synchronize the counter. Other: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
@@ -2636,179 +2486,147 @@
 0x40014008 C   FIELD 16w01 SMS_3 (rw): Slave mode selection When external signals are selected the active edge of the trigger signal (TRGI) is linked to the polarity selected on the external input (see Input Control register and Control Register description. Other codes: reserved. Note: The gated mode must not be used if TI1F_ED is selected as the trigger input (TS='00100'). Indeed, TI1F_ED outputs 1 pulse for each transition on TI1F, whereas the gated mode checks the level of the trigger signal. Note: The clock of the slave peripherals (timer, ADC, ...) receiving the TRGO or the TRGO2 signals must be enabled prior to receive events from the master timer, and the clock frequency (prescaler) must not be changed on-the-fly while triggers are received from the master timer.
 0x40014008 C   FIELD 20w02 TS2 (rw): Trigger selection This bit field selects the trigger input to be used to synchronize the counter. Other: Reserved See for more details on ITRx meaning for each Timer. Note: These bits must be changed only when they are not used (e.g. when SMS=000) to avoid wrong edge detections at the transition.
 0x4001400C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4001400C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4001400C C   FIELD 01w01 CC1IE (rw): Capture/Compare 1 interrupt enable
-0x4001400C C   FIELD 02w01 CC2IE (rw): Capture/Compare 2 interrupt enable
-0x4001400C C   FIELD 05w01 COMIE (rw): COM interrupt enable
+0x4001400C C   FIELD 00w01 UIE (=TIM16.DIER.UIE) (rw): Update interrupt enable
+0x4001400C C   FIELD 01w01 CC1IE (=TIM16.DIER.CC%sIE) (rw): Capture/Compare 1 interrupt enable
+0x4001400C C   FIELD 02w01 CC2IE (=TIM16.DIER.CC%sIE) (rw): Capture/Compare 2 interrupt enable
+0x4001400C C   FIELD 05w01 COMIE (=TIM16.DIER.COMIE) (rw): COM interrupt enable
 0x4001400C C   FIELD 06w01 TIE (rw): Trigger interrupt enable
-0x4001400C C   FIELD 07w01 BIE (rw): Break interrupt enable
-0x4001400C C   FIELD 08w01 UDE (rw): Update DMA request enable
-0x4001400C C   FIELD 09w01 CC1DE (rw): Capture/Compare 1 DMA request enable
-0x4001400C C   FIELD 10w01 CC2DE (rw): Capture/Compare 2 DMA request enable
-0x4001400C C   FIELD 13w01 COMDE (rw): COM DMA request enable
+0x4001400C C   FIELD 07w01 BIE (=TIM16.DIER.BIE) (rw): Break interrupt enable
+0x4001400C C   FIELD 08w01 UDE (=TIM16.DIER.UDE) (rw): Update DMA request enable
+0x4001400C C   FIELD 09w01 CC1DE (=TIM16.DIER.CC%sDE) (rw): Capture/Compare 1 DMA request enable
+0x4001400C C   FIELD 10w01 CC2DE (=TIM16.DIER.CC%sDE) (rw): Capture/Compare 2 DMA request enable
+0x4001400C C   FIELD 13w01 COMDE (=TIM16.DIER.COMDE) (rw): COM DMA request enable
 0x4001400C C   FIELD 14w01 TDE (rw): Trigger DMA request enable
 0x40014010 B  REGISTER SR (rw): status register
-0x40014010 C   FIELD 00w01 UIF (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow regarding the repetition counter value (update if repetition counter = 0) and if the UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by a trigger event (refer to control register (TIM15_SMCR)), if URS=0 and UDIS=0 in the TIMx_CR1 register.
-0x40014010 C   FIELD 01w01 CC1IF (rw): Capture/compare 1 interrupt flag
-0x40014010 C   FIELD 02w01 CC2IF (rw): Capture/compare 2 interrupt flag
-0x40014010 C   FIELD 05w01 COMIF (rw): COM interrupt flag
+0x40014010 C   FIELD 00w01 UIF (=TIM16.SR.UIF) (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow regarding the repetition counter value (update if repetition counter = 0) and if the UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by a trigger event (refer to control register (TIM15_SMCR)), if URS=0 and UDIS=0 in the TIMx_CR1 register.
+0x40014010 C   FIELD 01w01 CC1IF (=TIM16.SR.CC%sIF) (rw): Capture/compare 1 interrupt flag
+0x40014010 C   FIELD 02w01 CC2IF (=TIM16.SR.CC%sIF) (rw): Capture/compare 2 interrupt flag
+0x40014010 C   FIELD 05w01 COMIF (=TIM16.SR.COMIF) (rw): COM interrupt flag
 0x40014010 C   FIELD 06w01 TIF (rw): Trigger interrupt flag This flag is set by hardware on the TRG trigger event (active edge detected on TRGI input when the slave mode controller is enabled in all modes but gated mode, both edges in case gated mode is selected). It is set when the counter starts or stops when gated mode is selected. It is cleared by software.
-0x40014010 C   FIELD 07w01 BIF (rw): Break interrupt flag This flag is set by hardware as soon as the break input goes active. It can be cleared by software if the break input is not active.
-0x40014010 C   FIELD 09w01 CC1OF (rw): Capture/Compare 1 overcapture flag
-0x40014010 C   FIELD 10w01 CC2OF (rw): Capture/Compare 2 overcapture flag
+0x40014010 C   FIELD 07w01 BIF (=TIM16.SR.BIF) (rw): Break interrupt flag This flag is set by hardware as soon as the break input goes active. It can be cleared by software if the break input is not active.
+0x40014010 C   FIELD 09w01 CC1OF (=TIM16.SR.CC%sOF) (rw): Capture/Compare 1 overcapture flag
+0x40014010 C   FIELD 10w01 CC2OF (=TIM16.SR.CC%sOF) (rw): Capture/Compare 2 overcapture flag
 0x40014014 B  REGISTER EGR (wo): event generation register
-0x40014014 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40014014 C   FIELD 01w01 CC1G (wo): Capture/compare 1 generation
-0x40014014 C   FIELD 02w01 CC2G (wo): Capture/compare 2 generation
+0x40014014 C   FIELD 00w01 UG (=TIM16.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40014014 C   FIELD 01w01 CC1G (=TIM16.EGR.CC%sG) (wo): Capture/compare 1 generation
+0x40014014 C   FIELD 02w01 CC2G (=TIM16.EGR.CC%sG) (wo): Capture/compare 2 generation
 0x40014014 C   FIELD 05w01 COMG (wo): Capture/Compare control update generation This bit can be set by software, it is automatically cleared by hardware. Note: This bit acts only on channels that have a complementary output.
 0x40014014 C   FIELD 06w01 TG (wo): Trigger generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
-0x40014014 C   FIELD 07w01 BG (wo): Break generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
+0x40014014 C   FIELD 07w01 BG (=TIM16.EGR.BG) (wo): Break generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
 0x40014018 B  REGISTER CCMR1_Input (rw): capture/compare mode register 1 (input mode)
 0x40014018 B  REGISTER CCMR1_Output (rw): capture/compare mode register (output mode)
+0x40014018 C   FIELD 00w02 CC1S (=TIM16.CCMR1_Output.CC%sS) (rw): Capture/Compare 1 selection
 0x40014018 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 Selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC1S bits are writable only when the channel is OFF (CC1E = '0' in TIMx_CCER).
-0x40014018 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 selection
-0x40014018 C   FIELD 02w01 OC1FE (rw): Output compare 1 fast enable
-0x40014018 C   FIELD 02w02 IC1PSC (rw): Input capture 1 prescaler
-0x40014018 C   FIELD 03w01 OC1PE (rw): Output compare 1 preload enable
-0x40014018 C   FIELD 04w03 OC1M (rw): Output compare 1 mode
-0x40014018 C   FIELD 04w04 IC1F (rw): Input capture 1 filter
-0x40014018 C   FIELD 08w02 CC2S (rw): Capture/Compare 2 selection
+0x40014018 C   FIELD 02w01 OC1FE (=TIM16.CCMR1_Output.OC%sFE) (rw): Output compare 1 fast enable
+0x40014018 C   FIELD 02w02 IC1PSC (=TIM16.CCMR1_Input.IC%sPSC) (rw): Input capture 1 prescaler
+0x40014018 C   FIELD 03w01 OC1PE (=TIM16.CCMR1_Output.OC%sPE) (rw): Output compare 1 preload enable
+0x40014018 C   FIELD 04w03 OC1M (=TIM16.CCMR1_Output.OC%sM) (rw): Output compare 1 mode
+0x40014018 C   FIELD 04w04 IC1F (=TIM16.CCMR1_Input.IC%sF) (rw): Input capture 1 filter
+0x40014018 C   FIELD 08w02 CC2S (=TIM16.CCMR1_Output.CC%sS) (rw): Capture/Compare 2 selection
 0x40014018 C   FIELD 08w02 CC2S (rw): Capture/Compare 2 selection This bit-field defines the direction of the channel (input/output) as well as the used input. Note: CC2S bits are writable only when the channel is OFF (CC2E = '0' in TIMx_CCER).
-0x40014018 C   FIELD 10w01 OC2FE (rw): Output compare 2 fast enable
-0x40014018 C   FIELD 10w02 IC2PSC (rw): Input capture 2 prescaler
-0x40014018 C   FIELD 11w01 OC2PE (rw): Output compare 2 preload enable
-0x40014018 C   FIELD 12w03 OC2M (rw): Output compare 2 mode
-0x40014018 C   FIELD 12w04 IC2F (rw): Input capture 2 filter
+0x40014018 C   FIELD 10w01 OC2FE (=TIM16.CCMR1_Output.OC%sFE) (rw): Output compare 2 fast enable
+0x40014018 C   FIELD 10w02 IC2PSC (=TIM16.CCMR1_Input.IC%sPSC) (rw): Input capture 2 prescaler
+0x40014018 C   FIELD 11w01 OC2PE (=TIM16.CCMR1_Output.OC%sPE) (rw): Output compare 2 preload enable
+0x40014018 C   FIELD 12w03 OC2M (=TIM16.CCMR1_Output.OC%sM) (rw): Output compare 2 mode
+0x40014018 C   FIELD 12w04 IC2F (=TIM16.CCMR1_Input.IC%sF) (rw): Input capture 2 filter
 0x40014018 C   FIELD 16w01 OC1M_3 (rw): Output compare 1 mode, bit 3
 0x40014018 C   FIELD 24w01 OC2M_3 (rw): Output compare 2 mode, bit 3
 0x40014020 B  REGISTER CCER (rw): capture/compare enable register
-0x40014020 C   FIELD 00w01 CC1E (rw): Capture/Compare 1 output enable
-0x40014020 C   FIELD 01w01 CC1P (rw): Capture/Compare 1 output Polarity
-0x40014020 C   FIELD 02w01 CC1NE (rw): Capture/Compare 1 complementary output enable
-0x40014020 C   FIELD 03w01 CC1NP (rw): Capture/Compare 1 output Polarity
-0x40014020 C   FIELD 04w01 CC2E (rw): Capture/Compare 2 output enable
-0x40014020 C   FIELD 05w01 CC2P (rw): Capture/Compare 2 output Polarity
-0x40014020 C   FIELD 07w01 CC2NP (rw): Capture/Compare 2 output Polarity
-0x40014024 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40014024 B  REGISTER CNT: counter
-0x40014024 C   FIELD 00w16 CNT (rw): counter value
-0x40014024 C   FIELD 00w16 CNT (rw): counter value
-0x40014024 C   FIELD 31w01 UIFCPY (ro): UIF Copy
-0x40014028 B  REGISTER PSC (rw): prescaler
-0x40014028 C   FIELD 00w16 PSC: Prescaler value
-0x4001402C B  REGISTER ARR (rw): auto-reload register
-0x4001402C C   FIELD 00w16 ARR: Auto-reload value
-0x40014030 B  REGISTER RCR (rw): repetition counter register
-0x40014030 C   FIELD 00w08 REP: Repetition counter value
-0x40014034 B  REGISTER CCR1 (rw): capture/compare register
-0x40014034 C   FIELD 00w16 CCR: Capture/Compare value
-0x40014038 B  REGISTER CCR2 (rw): capture/compare register
-0x40014038 C   FIELD 00w16 CCR: Capture/Compare value
-0x40014044 B  REGISTER BDTR (rw): break and dead-time register
-0x40014044 C   FIELD 00w08 DTG (rw): Dead-time generator setup
-0x40014044 C   FIELD 08w02 LOCK (rw): Lock configuration These bits offer a write protection against software errors. Note: The LOCK bits can be written only once after the reset. Once the TIMx_BDTR register has been written, their content is frozen until the next reset.
-0x40014044 C   FIELD 10w01 OSSI (rw): Off-state selection for Idle mode This bit is used when MOE=0 on channels configured as outputs. See OC/OCN enable description for more details (enable register (TIM15_CCER) on page818). Note: This bit can not be modified as soon as the LOCK level 2 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014044 C   FIELD 11w01 OSSR (rw): Off-state selection for Run mode This bit is used when MOE=1 on channels that have a complementary output which are configured as outputs. OSSR is not implemented if no complementary output is implemented in the timer. See OC/OCN enable description for more details (enable register (TIM15_CCER) on page818). Note: This bit can not be modified as soon as the LOCK level 2 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014044 C   FIELD 12w01 BKE (rw): Break enable 1; Break inputs (BRK and CCS clock failure event) enabled This bit cannot be modified when LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014044 C   FIELD 13w01 BKP (rw): Break polarity Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014044 C   FIELD 14w01 AOE (rw): Automatic output enable Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014044 C   FIELD 15w01 MOE (rw): Main output enable This bit is cleared asynchronously by hardware as soon as the break input is active. It is set by software or automatically depending on the AOE bit. It is acting only on the channels which are configured in output. See OC/OCN enable description for more details (enable register (TIM15_CCER) on page818).
-0x40014044 C   FIELD 16w04 BKF (rw): Break filter This bit-field defines the frequency used to sample the BRK input signal and the length of the digital filter applied to BRK. The digital filter is made of an event counter in which N events are needed to validate a transition on the output: Note: This bit cannot be modified when LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014044 C   FIELD 26w01 BKDSRM (rw): Break Disarm This bit is cleared by hardware when no break source is active. The BKDSRM bit must be set by software to release the bidirectional output control (open-drain output in Hi-Z state) and then be polled it until it is reset by hardware, indicating that the fault condition has disappeared. Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014044 C   FIELD 28w01 BKBID (rw): Break Bidirectional In the bidirectional mode (BKBID bit set to 1), the break input is configured both in input mode and in open drain output mode. Any active break event asserts a low logic level on the Break input to indicate an internal break event to external devices. Note: This bit cannot be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014048 B  REGISTER DCR (rw): DMA control register
-0x40014048 C   FIELD 00w05 DBA (rw): DMA base address This 5-bit field defines the base-address for DMA transfers (when read/write access are done through the TIMx_DMAR address). DBA is defined as an offset starting from the address of the TIMx_CR1 register. Example: ...
-0x40014048 C   FIELD 08w05 DBL (rw): DMA burst length This 5-bit field defines the length of DMA transfers (the timer recognizes a burst transfer when a read or a write access is done to the TIMx_DMAR address). ...
-0x4001404C B  REGISTER DMAR (rw): DMA address for full transfer
-0x4001404C C   FIELD 00w16 DMAB: DMA register for burst accesses
-0x40014060 B  REGISTER AF1 (rw): TIM15 alternate register 1
-0x40014060 C   FIELD 00w01 BKINE (rw): BRK BKIN input enable This bit enables the BKIN alternate function input for the timer's BRK input. BKIN input is 'ORed' with the other BRK sources. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014060 C   FIELD 09w01 BKINP (rw): BRK BKIN input polarity This bit selects the BKIN alternate function input sensitivity. It must be programmed together with the BKP polarity bit. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014020 C   FIELD 00w01 CC1E (=TIM16.CCER.CC%sE) (rw): Capture/Compare 1 output enable
+0x40014020 C   FIELD 01w01 CC1P (=TIM16.CCER.CC%sP) (rw): Capture/Compare 1 output Polarity
+0x40014020 C   FIELD 02w01 CC1NE (=TIM16.CCER.CC%sNE) (rw): Capture/Compare 1 complementary output enable
+0x40014020 C   FIELD 03w01 CC1NP (=TIM16.CCER.CC%sNP) (rw): Capture/Compare 1 output Polarity
+0x40014020 C   FIELD 04w01 CC2E (=TIM16.CCER.CC%sE) (rw): Capture/Compare 2 output enable
+0x40014020 C   FIELD 05w01 CC2P (=TIM16.CCER.CC%sP) (rw): Capture/Compare 2 output Polarity
+0x40014020 C   FIELD 07w01 CC2NP (=TIM16.CCER.CC%sNP) (rw): Capture/Compare 2 output Polarity
+0x40014024 B  REGISTER CNT (=TIM16.CNT): counter
+0x40014024 B  REGISTER CNT16 (=TIM16.CNT16): 16-bit counter register
+0x40014028 B  REGISTER PSC (=TIM16.PSC): prescaler
+0x4001402C B  REGISTER ARR (=TIM16.ARR): auto-reload register
+0x40014030 B  REGISTER RCR (=TIM16.RCR): repetition counter register
+0x40014034 B  REGISTER CCR1 (=TIM16.CCR%s): capture/compare register
+0x40014038 B  REGISTER CCR2 (=TIM16.CCR%s): capture/compare register
+0x40014044 B  REGISTER BDTR (=TIM16.BDTR): break and dead-time register
+0x40014048 B  REGISTER DCR (=TIM16.DCR): DMA control register
+0x4001404C B  REGISTER DMAR (=TIM16.DMAR): DMA address for full transfer
+0x40014060 B  REGISTER AF1 (=TIM16.AF1): TIM15 alternate register 1
 0x40014068 B  REGISTER TISEL (rw): input selection register
 0x40014068 C   FIELD 00w04 TI1SEL (rw): selects TI1[0] to TI1[15] input Others: Reserved
 0x40014068 C   FIELD 08w04 TI2SEL (rw): selects TI2[0] to TI2[15] input Others: Reserved
 0x40014400 A PERIPHERAL TIM16
 0x40014400 B  REGISTER CR1 (rw): control register 1
-0x40014400 C   FIELD 00w01 CEN (rw): Counter enable Note: External clock and gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware.
-0x40014400 C   FIELD 01w01 UDIS (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
-0x40014400 C   FIELD 02w01 URS (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
-0x40014400 C   FIELD 03w01 OPM (rw): One pulse mode
-0x40014400 C   FIELD 07w01 ARPE (rw): Auto-reload preload enable
-0x40014400 C   FIELD 08w02 CKD (rw): Clock division This bit-field indicates the division ratio between the timer clock (CK_INT) frequency and the dead-time and sampling clock (tDTS)used by the dead-time generators and the digital filters (TIx),
-0x40014400 C   FIELD 11w01 UIFREMAP (rw): UIF status bit remapping
+0x40014400 C   FIELD 00w01 CEN (=TIM1.CR1.CEN) (rw): Counter enable Note: External clock and gated mode can work only if the CEN bit has been previously set by software. However trigger mode can set the CEN bit automatically by hardware.
+0x40014400 C   FIELD 01w01 UDIS (=TIM1.CR1.UDIS) (rw): Update disable This bit is set and cleared by software to enable/disable UEV event generation. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller Buffered registers are then loaded with their preload values.
+0x40014400 C   FIELD 02w01 URS (=TIM1.CR1.URS) (rw): Update request source This bit is set and cleared by software to select the UEV event sources. Counter overflow/underflow Setting the UG bit Update generation through the slave mode controller
+0x40014400 C   FIELD 03w01 OPM (=TIM1.CR1.OPM) (rw): One pulse mode
+0x40014400 C   FIELD 07w01 ARPE (=TIM1.CR1.ARPE) (rw): Auto-reload preload enable
+0x40014400 C   FIELD 08w02 CKD (=TIM1.CR1.CKD) (rw): Clock division This bit-field indicates the division ratio between the timer clock (CK_INT) frequency and the dead-time and sampling clock (tDTS)used by the dead-time generators and the digital filters (TIx),
+0x40014400 C   FIELD 11w01 UIFREMAP (=TIM1.CR1.UIFREMAP) (rw): UIF status bit remapping
 0x40014404 B  REGISTER CR2 (rw): control register 2
-0x40014404 C   FIELD 00w01 CCPC (rw): Capture/compare preloaded control Note: This bit acts only on channels that have a complementary output.
-0x40014404 C   FIELD 02w01 CCUS (rw): Capture/compare control update selection Note: This bit acts only on channels that have a complementary output.
-0x40014404 C   FIELD 03w01 CCDS (rw): Capture/compare DMA selection
-0x40014404 C   FIELD 08w01 OIS1 (rw): Output Idle state (OC1 output)
-0x40014404 C   FIELD 09w01 OIS1N (rw): Output Idle state (OC1N output)
+0x40014404 C   FIELD 00w01 CCPC (=TIM1.CR2.CCPC) (rw): Capture/compare preloaded control Note: This bit acts only on channels that have a complementary output.
+0x40014404 C   FIELD 02w01 CCUS (=TIM1.CR2.CCUS) (rw): Capture/compare control update selection Note: This bit acts only on channels that have a complementary output.
+0x40014404 C   FIELD 03w01 CCDS (=TIM1.CR2.CCDS) (rw): Capture/compare DMA selection
+0x40014404 C   FIELD 08w01 OIS1 (=TIM1.CR2.OIS%s) (rw): Output Idle state (OC1 output)
+0x40014404 C   FIELD 09w01 OIS1N (=TIM1.CR2.OIS%sN) (rw): Output Idle state (OC1N output)
 0x4001440C B  REGISTER DIER (rw): DMA/Interrupt enable register
-0x4001440C C   FIELD 00w01 UIE (rw): Update interrupt enable
-0x4001440C C   FIELD 01w01 CC1IE (rw): Capture/Compare 1 interrupt enable
-0x4001440C C   FIELD 05w01 COMIE (rw): COM interrupt enable
-0x4001440C C   FIELD 07w01 BIE (rw): Break interrupt enable
-0x4001440C C   FIELD 08w01 UDE (rw): Update DMA request enable
-0x4001440C C   FIELD 09w01 CC1DE (rw): Capture/Compare 1 DMA request enable
-0x4001440C C   FIELD 13w01 COMDE (rw): COM DMA request enable
+0x4001440C C   FIELD 00w01 UIE (=TIM1.DIER.UIE) (rw): Update interrupt enable
+0x4001440C C   FIELD 01w01 CC1IE (=TIM1.DIER.CC%sIE) (rw): Capture/Compare 1 interrupt enable
+0x4001440C C   FIELD 05w01 COMIE (=TIM1.DIER.COMIE) (rw): COM interrupt enable
+0x4001440C C   FIELD 07w01 BIE (=TIM1.DIER.BIE) (rw): Break interrupt enable
+0x4001440C C   FIELD 08w01 UDE (=TIM1.DIER.UDE) (rw): Update DMA request enable
+0x4001440C C   FIELD 09w01 CC1DE (=TIM1.DIER.CC%sDE) (rw): Capture/Compare 1 DMA request enable
+0x4001440C C   FIELD 13w01 COMDE (=TIM1.DIER.COMDE) (rw): COM DMA request enable
 0x40014410 B  REGISTER SR (rw): status register
-0x40014410 C   FIELD 00w01 UIF (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow regarding the repetition counter value (update if repetition counter = 0) and if the UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register.
-0x40014410 C   FIELD 01w01 CC1IF (rw): Capture/compare 1 interrupt flag
-0x40014410 C   FIELD 05w01 COMIF (rw): COM interrupt flag
-0x40014410 C   FIELD 07w01 BIF (rw): Break interrupt flag This flag is set by hardware as soon as the break input goes active. It can be cleared by software if the break input is not active.
-0x40014410 C   FIELD 09w01 CC1OF (rw): Capture/Compare 1 overcapture flag
+0x40014410 C   FIELD 00w01 UIF (=TIM1.SR.UIF) (rw): Update interrupt flag This bit is set by hardware on an update event. It is cleared by software. At overflow regarding the repetition counter value (update if repetition counter = 0) and if the UDIS=0 in the TIMx_CR1 register. When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register.
+0x40014410 C   FIELD 01w01 CC1IF (=TIM1.SR.CC%sIF) (rw): Capture/compare 1 interrupt flag
+0x40014410 C   FIELD 05w01 COMIF (=TIM1.SR.COMIF) (rw): COM interrupt flag
+0x40014410 C   FIELD 07w01 BIF (=TIM1.SR.BIF) (rw): Break interrupt flag This flag is set by hardware as soon as the break input goes active. It can be cleared by software if the break input is not active.
+0x40014410 C   FIELD 09w01 CC1OF (=TIM1.SR.CC%sOF) (rw): Capture/Compare 1 overcapture flag
 0x40014414 B  REGISTER EGR (wo): event generation register
-0x40014414 C   FIELD 00w01 UG (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
-0x40014414 C   FIELD 01w01 CC1G (wo): Capture/compare 1 generation
-0x40014414 C   FIELD 05w01 COMG (wo): Capture/Compare control update generation This bit can be set by software, it is automatically cleared by hardware. Note: This bit acts only on channels that have a complementary output.
-0x40014414 C   FIELD 07w01 BG (wo): Break generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
+0x40014414 C   FIELD 00w01 UG (=TIM1.EGR.UG) (wo): Update generation This bit can be set by software, it is automatically cleared by hardware.
+0x40014414 C   FIELD 01w01 CC1G (=TIM1.EGR.CC%sG) (wo): Capture/compare 1 generation
+0x40014414 C   FIELD 05w01 COMG (=TIM1.EGR.COMG) (wo): Capture/Compare control update generation This bit can be set by software, it is automatically cleared by hardware. Note: This bit acts only on channels that have a complementary output.
+0x40014414 C   FIELD 07w01 BG (=TIM1.EGR.BG) (wo): Break generation This bit is set by software in order to generate an event, it is automatically cleared by hardware.
 0x40014418 B  REGISTER CCMR1_Input (rw): capture/compare mode register 1 (input mode)
 0x40014418 B  REGISTER CCMR1_Output (rw): capture/compare mode register (output mode)
+0x40014418 C   FIELD 00w02 CC1S (=TIM1.CCMR1_Output.CC%sS) (rw): Capture/Compare 1 selection
 0x40014418 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 Selection This bit-field defines the direction of the channel (input/output) as well as the used input. Others: Reserved Note: CC1S bits are writable only when the channel is OFF (CC1E = '0' in TIMx_CCER).
-0x40014418 C   FIELD 00w02 CC1S (rw): Capture/Compare 1 selection
-0x40014418 C   FIELD 02w01 OC1FE (rw): Output compare 1 fast enable
-0x40014418 C   FIELD 02w02 IC1PSC (rw): Input capture 1 prescaler
-0x40014418 C   FIELD 03w01 OC1PE (rw): Output compare 1 preload enable
-0x40014418 C   FIELD 04w03 OC1M (rw): Output compare 1 mode
-0x40014418 C   FIELD 04w04 IC1F (rw): Input capture 1 filter
+0x40014418 C   FIELD 02w01 OC1FE (=TIM1.CCMR1_Output.OC%sFE) (rw): Output compare 1 fast enable
+0x40014418 C   FIELD 02w02 IC1PSC (=TIM1.CCMR1_Input.IC%sPSC) (rw): Input capture 1 prescaler
+0x40014418 C   FIELD 03w01 OC1PE (=TIM1.CCMR1_Output.OC%sPE) (rw): Output compare 1 preload enable
+0x40014418 C   FIELD 04w03 OC1M (=TIM1.CCMR1_Output.OC%sM) (rw): Output compare 1 mode
+0x40014418 C   FIELD 04w04 IC1F (=TIM1.CCMR1_Input.IC%sF) (rw): Input capture 1 filter
 0x40014418 C   FIELD 16w01 OC1M_3 (rw): Output compare 1 mode, bit 3
 0x40014420 B  REGISTER CCER (rw): capture/compare enable register
-0x40014420 C   FIELD 00w01 CC1E (rw): Capture/Compare 1 output enable
-0x40014420 C   FIELD 01w01 CC1P (rw): Capture/Compare 1 output Polarity
-0x40014420 C   FIELD 02w01 CC1NE (rw): Capture/Compare 1 complementary output enable
-0x40014420 C   FIELD 03w01 CC1NP (rw): Capture/Compare 1 output Polarity
-0x40014424 B  REGISTER CNT16 (rw): 16-bit counter register
-0x40014424 B  REGISTER CNT: counter
-0x40014424 C   FIELD 00w16 CNT (rw): counter value
-0x40014424 C   FIELD 00w16 CNT (rw): counter value
-0x40014424 C   FIELD 31w01 UIFCPY (ro): UIF Copy
-0x40014428 B  REGISTER PSC (rw): prescaler
-0x40014428 C   FIELD 00w16 PSC: Prescaler value
-0x4001442C B  REGISTER ARR (rw): auto-reload register
-0x4001442C C   FIELD 00w16 ARR: Auto-reload value
+0x40014420 C   FIELD 00w01 CC1E (=TIM1.CCER.CC%sE) (rw): Capture/Compare 1 output enable
+0x40014420 C   FIELD 01w01 CC1P (=TIM1.CCER.CC%sP) (rw): Capture/Compare 1 output Polarity
+0x40014420 C   FIELD 02w01 CC1NE (=TIM1.CCER.CC%sNE) (rw): Capture/Compare 1 complementary output enable
+0x40014420 C   FIELD 03w01 CC1NP (=TIM1.CCER.CC%sNP) (rw): Capture/Compare 1 output Polarity
+0x40014424 B  REGISTER CNT (=TIM1.CNT): counter
+0x40014424 B  REGISTER CNT16 (=TIM1.CNT16): 16-bit counter register
+0x40014428 B  REGISTER PSC (=TIM1.PSC): prescaler
+0x4001442C B  REGISTER ARR (=TIM1.ARR): auto-reload register
 0x40014430 B  REGISTER RCR (rw): repetition counter register
 0x40014430 C   FIELD 00w08 REP: Repetition counter value
-0x40014434 B  REGISTER CCR1 (rw): capture/compare register
-0x40014434 C   FIELD 00w16 CCR: Capture/Compare value
+0x40014434 B  REGISTER CCR1 (=TIM1.CCR%s): capture/compare register
 0x40014444 B  REGISTER BDTR (rw): break and dead-time register
-0x40014444 C   FIELD 00w08 DTG (rw): Dead-time generator setup
-0x40014444 C   FIELD 08w02 LOCK (rw): Lock configuration These bits offer a write protection against software errors. Note: The LOCK bits can be written only once after the reset. Once the TIMx_BDTR register has been written, their content is frozen until the next reset.
-0x40014444 C   FIELD 10w01 OSSI (rw): Off-state selection for Idle mode This bit is used when MOE=0 on channels configured as outputs. See OC/OCN enable description for more details (enable register (TIM16_CCER)(TIMx_CCER)(x = 16 to 17) on page846). Note: This bit can not be modified as soon as the LOCK level 2 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014444 C   FIELD 11w01 OSSR (rw): Off-state selection for Run mode This bit is used when MOE=1 on channels that have a complementary output which are configured as outputs. OSSR is not implemented if no complementary output is implemented in the timer. See OC/OCN enable description for more details (enable register (TIM16_CCER)(TIMx_CCER)(x = 16 to 17) on page846). Note: This bit can not be modified as soon as the LOCK level 2 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014444 C   FIELD 12w01 BKE (rw): Break enable 1; Break inputs (BRK and CCS clock failure event) enabled Note: This bit cannot be modified when LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014444 C   FIELD 13w01 BKP (rw): Break polarity Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014444 C   FIELD 14w01 AOE (rw): Automatic output enable Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014444 C   FIELD 15w01 MOE (rw): Main output enable This bit is cleared asynchronously by hardware as soon as the break input is active. It is set by software or automatically depending on the AOE bit. It is acting only on the channels which are configured in output. enable register (TIM16_CCER)(TIMx_CCER)(x = 16 to 17) on page846).
-0x40014444 C   FIELD 16w04 BKF (rw): Break filter This bit-field defines the frequency used to sample BRK input and the length of the digital filter applied to BRK. The digital filter is made of an event counter in which N events are needed to validate a transition on the output: This bit cannot be modified when LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014444 C   FIELD 26w01 BKDSRM (rw): Break Disarm This bit is cleared by hardware when no break source is active. The BKDSRM bit must be set by software to release the bidirectional output control (open-drain output in Hi-Z state) and then be polled it until it is reset by hardware, indicating that the fault condition has disappeared. Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014444 C   FIELD 28w01 BKBID (rw): Break Bidirectional In the bidirectional mode (BKBID bit set to 1), the break input is configured both in input mode and in open drain output mode. Any active break event asserts a low logic level on the Break input to indicate an internal break event to external devices. Note: This bit cannot be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
-0x40014448 B  REGISTER DCR (rw): DMA control register
-0x40014448 C   FIELD 00w05 DBA (rw): DMA base address This 5-bit field defines the base-address for DMA transfers (when read/write access are done through the TIMx_DMAR address). DBA is defined as an offset starting from the address of the TIMx_CR1 register. Example: ... Example: Let us consider the following transfer: DBL = 7 transfers and DBA = TIMx_CR1. In this case the transfer is done to/from 7 registers starting from the TIMx_CR1 address.
-0x40014448 C   FIELD 08w05 DBL (rw): DMA burst length This 5-bit field defines the length of DMA transfers (the timer recognizes a burst transfer when a read or a write access is done to the TIMx_DMAR address), i.e. the number of transfers. Transfers can be in half-words or in bytes (see example below). ...
+0x40014444 C   FIELD 00w08 DTG (=TIM1.BDTR.DTG) (rw): Dead-time generator setup
+0x40014444 C   FIELD 08w02 LOCK (=TIM1.BDTR.LOCK) (rw): Lock configuration These bits offer a write protection against software errors. Note: The LOCK bits can be written only once after the reset. Once the TIMx_BDTR register has been written, their content is frozen until the next reset.
+0x40014444 C   FIELD 10w01 OSSI (=TIM1.BDTR.OSSI) (rw): Off-state selection for Idle mode This bit is used when MOE=0 on channels configured as outputs. See OC/OCN enable description for more details (enable register (TIM16_CCER)(TIMx_CCER)(x = 16 to 17) on page846). Note: This bit can not be modified as soon as the LOCK level 2 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014444 C   FIELD 11w01 OSSR (=TIM1.BDTR.OSSR) (rw): Off-state selection for Run mode This bit is used when MOE=1 on channels that have a complementary output which are configured as outputs. OSSR is not implemented if no complementary output is implemented in the timer. See OC/OCN enable description for more details (enable register (TIM16_CCER)(TIMx_CCER)(x = 16 to 17) on page846). Note: This bit can not be modified as soon as the LOCK level 2 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014444 C   FIELD 12w01 BKE (=TIM1.BDTR.BKE) (rw): Break enable 1; Break inputs (BRK and CCS clock failure event) enabled Note: This bit cannot be modified when LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
+0x40014444 C   FIELD 13w01 BKP (=TIM1.BDTR.BKP) (rw): Break polarity Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
+0x40014444 C   FIELD 14w01 AOE (=TIM1.BDTR.AOE) (rw): Automatic output enable Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014444 C   FIELD 15w01 MOE (=TIM1.BDTR.MOE) (rw): Main output enable This bit is cleared asynchronously by hardware as soon as the break input is active. It is set by software or automatically depending on the AOE bit. It is acting only on the channels which are configured in output. enable register (TIM16_CCER)(TIMx_CCER)(x = 16 to 17) on page846).
+0x40014444 C   FIELD 16w04 BKF (=TIM1.BDTR.BKF) (rw): Break filter This bit-field defines the frequency used to sample BRK input and the length of the digital filter applied to BRK. The digital filter is made of an event counter in which N events are needed to validate a transition on the output: This bit cannot be modified when LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014444 C   FIELD 26w01 BKDSRM (=TIM1.BDTR.BKDSRM) (rw): Break Disarm This bit is cleared by hardware when no break source is active. The BKDSRM bit must be set by software to release the bidirectional output control (open-drain output in Hi-Z state) and then be polled it until it is reset by hardware, indicating that the fault condition has disappeared. Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
+0x40014444 C   FIELD 28w01 BKBID (=TIM1.BDTR.BKBID) (rw): Break Bidirectional In the bidirectional mode (BKBID bit set to 1), the break input is configured both in input mode and in open drain output mode. Any active break event asserts a low logic level on the Break input to indicate an internal break event to external devices. Note: This bit cannot be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register). Note: Any write operation to this bit takes a delay of 1 APB clock cycle to become effective.
+0x40014448 B  REGISTER DCR (=TIM1.DCR): DMA control register
 0x4001444C B  REGISTER DMAR (rw): DMA address for full transfer
 0x4001444C C   FIELD 00w16 DMAB: DMA register for burst accesses
 0x40014460 B  REGISTER AF1 (rw): TIM17 option register 1
-0x40014460 C   FIELD 00w01 BKINE (rw): BRK BKIN input enable This bit enables the BKIN alternate function input for the timer's BRK input. BKIN input is 'ORed' with the other BRK sources. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
-0x40014460 C   FIELD 09w01 BKINP (rw): BRK BKIN input polarity This bit selects the BKIN alternate function input sensitivity. It must be programmed together with the BKP polarity bit. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014460 C   FIELD 00w01 BKINE (=TIM1.AF1.BKINE) (rw): BRK BKIN input enable This bit enables the BKIN alternate function input for the timer's BRK input. BKIN input is 'ORed' with the other BRK sources. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
+0x40014460 C   FIELD 09w01 BKINP (=TIM1.AF1.BKINP) (rw): BRK BKIN input polarity This bit selects the BKIN alternate function input sensitivity. It must be programmed together with the BKP polarity bit. Note: This bit can not be modified as long as LOCK level 1 has been programmed (LOCK bits in TIMx_BDTR register).
 0x40014468 B  REGISTER TISEL (rw): input selection register
 0x40014468 C   FIELD 00w04 TI1SEL (rw): selects TI1[0] to TI1[15] input Others: Reserved
 0x40014800 A PERIPHERAL TIM17
